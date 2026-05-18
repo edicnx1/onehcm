@@ -1,0 +1,271 @@
+openapi: 3.1.0
+info:
+  title: SEEG Payroll API
+  version: 0.1.0
+  description: |
+    REST API for the new SEEG payroll & HR platform.
+    Modularized version.
+
+servers:
+  - url: https://api.seeg.local/v1
+    description: Production
+  - url: http://localhost:8080/v1
+    description: Local dev (C# Kestrel)
+
+security:
+  - bearerAuth: []
+
+tags:
+  - name: auth
+  - name: employees
+  - name: periods
+  - name: payslips
+  - name: documents
+  - name: search
+  - name: overtime
+
+paths:
+  /auth/token:              { $ref: './paths/auth.yaml#/auth_token' }
+  /me:                      { $ref: './paths/auth.yaml#/me' }
+  /employees:               { $ref: './paths/employees.yaml#/employees' }
+  /employees/{id}:          { $ref: './paths/employees.yaml#/employee_detail' }
+  /employees/{id}/payslips: { $ref: './paths/payslips.yaml#/employee_payslips' }
+  /periods:                 { $ref: './paths/payroll.yaml#/periods' }
+  /periods/{id}/payslips:   { $ref: './paths/payroll.yaml#/period_payslips' }
+  /payslips/{id}:           { $ref: './paths/payslips.yaml#/payslip_detail' }
+  /payslips/{id}/document:  { $ref: './paths/payslips.yaml#/payslip_document' }
+  /documents/search:        { $ref: './paths/payroll.yaml#/documents_search' }
+  /overtime:                { $ref: './paths/overtime.yaml#/overtime' }
+  /overtime/{id}:           { $ref: './paths/overtime.yaml#/overtime_detail' }
+  /overtime/{id}/confirm:   { $ref: './paths/overtime.yaml#/overtime_confirm' }
+  /overtime/{id}/comment:   { $ref: './paths/overtime.yaml#/overtime_comment' }
+
+components:
+
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+  responses:
+    BadRequest:    { description: Invalid request, content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
+    Unauthorized:  { description: Missing or invalid token,    content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
+    Forbidden:     { description: Authenticated but not allowed, content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
+    NotFound:      { description: Resource not found,            content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
+
+  schemas:
+
+    Error:
+      type: object
+      required: [code, message]
+      properties:
+        code:    { type: string, example: "not_found" }
+        message: { type: string }
+        request_id: { type: string }
+
+    PageMeta:
+      type: object
+      required: [page, page_size, total]
+      properties:
+        page:      { type: integer }
+        page_size: { type: integer }
+        total:     { type: integer }
+
+    TokenResponse:
+      type: object
+      required: [access_token, token_type, expires_in]
+      properties:
+        access_token:   { type: string }
+        token_type:     { type: string, enum: [Bearer] }
+        expires_in:     { type: integer, description: "seconds" }
+        refresh_token:  { type: string }
+        scope:          { type: string }
+
+    Me:
+      type: object
+      required: [user_id, email, roles]
+      properties:
+        user_id:     { type: string }
+        email:       { type: string, format: email }
+        full_name:   { type: string }
+        roles:
+          type: array
+          items: { type: string, enum: [admin, hr, paie, manager, employee, bi] }
+        employee_id: { type: integer, format: int64, nullable: true }
+
+    EmployeeSummary:
+      type: object
+      properties:
+        id:             { type: integer, format: int64 }
+        matricule:      { type: string }
+        family_name:    { type: string }
+        first_name:     { type: string }
+        contract_type:  { type: string }
+        direction_code: { type: string, nullable: true }
+        work_unit_code: { type: string, nullable: true }
+        college:        { type: string, nullable: true }
+
+    EmployeeDetail:
+      allOf:
+        - $ref: '#/components/schemas/EmployeeSummary'
+        - type: object
+          properties:
+            birth_date:    { type: string, format: date, nullable: true }
+            cnss:          { type: string, nullable: true }
+            assignment:    { $ref: '#/components/schemas/Assignment' }
+            bank_accounts:
+              type: array
+              items: { $ref: '#/components/schemas/BankAccount' }
+
+    Assignment:
+      type: object
+      properties:
+        cat_conv_id:   { type: integer, nullable: true }
+        echelon:       { type: integer, nullable: true }
+        base_salary:   { type: number,  nullable: true }
+        fte_ratio:     { type: number }
+        effective_from:{ type: string,  format: date }
+        effective_to:  { type: string,  format: date, nullable: true }
+
+    BankAccount:
+      type: object
+      properties:
+        bank_code: { type: string, nullable: true }
+        iban:      { type: string, nullable: true }
+        is_default:{ type: boolean }
+
+    Period:
+      type: object
+      properties:
+        id:           { type: integer, format: int64 }
+        label:        { type: string, example: "2026-02" }
+        period_start: { type: string, format: date }
+        period_end:   { type: string, format: date }
+        pay_date:     { type: string, format: date }
+        frequency:    { type: string }
+        status:       { type: string }
+
+    PayslipSummary:
+      type: object
+      properties:
+        payslip_id:    { type: integer, format: int64 }
+        employee_id:   { type: integer, format: int64 }
+        matricule:     { type: string }
+        full_name:     { type: string }
+        period_id:     { type: integer, format: int64 }
+        period_label:  { type: string }
+        pay_date:      { type: string, format: date }
+        total_brut:    { type: number }
+        net_imposable: { type: number }
+        net_a_payer:   { type: number }
+        status:        { type: string }
+        has_document:  { type: boolean }
+
+    PayslipDetail:
+      type: object
+      properties:
+        header:   { $ref: '#/components/schemas/PayslipSummary' }
+        sections:
+          type: array
+          items:
+            type: object
+            properties:
+              section: { type: string, enum: [GAIN_IMP, GAIN_NIMP, COT_SAL, IRPP, RET, COT_PATR, RECAP] }
+              subtotal: { type: number }
+              lines:
+                type: array
+                items: { $ref: '#/components/schemas/PayslipLine' }
+
+    PayslipLine:
+      type: object
+      properties:
+        rubrique_code:  { type: string }
+        rubrique_label: { type: string }
+        base:           { type: number, nullable: true }
+        rate:           { type: number, nullable: true }
+        quantity:       { type: number, nullable: true }
+        amount:         { type: number }
+        sign:           { type: integer, enum: [-1, 1] }
+        slice_kind:     { type: string, enum: [current, retro] }
+        display_order:  { type: integer }
+
+    PayslipDocument:
+      type: object
+      properties:
+        id:            { type: integer, format: int64 }
+        payslip_id:    { type: integer, format: int64 }
+        kind:          { type: string }
+        size_bytes:    { type: integer, format: int64 }
+        page_count:    { type: integer, nullable: true }
+        sha256_hex:    { type: string }
+        generated_at:  { type: string, format: date-time }
+        download_url:  { type: string, format: uri, description: "presigned, ~5 min TTL" }
+
+    DocumentHit:
+      type: object
+      properties:
+        document_id:  { type: integer, format: int64 }
+        payslip_id:   { type: integer, format: int64 }
+        employee_id:  { type: integer, format: int64 }
+        full_name:    { type: string }
+        period_label: { type: string }
+        kind:         { type: string }
+        snippet:      { type: string, description: "ts_headline excerpt" }
+        rank:         { type: number, description: "ts_rank score" }
+        download_url: { type: string, format: uri }
+
+    OvertimeCreate:
+      type: object
+      required: [employeeId, workDate, rateCode, hours, motif, chefSecteurId]
+      properties:
+        employeeId: { type: integer, format: int64 }
+        workDate: { type: string, format: date }
+        rateCode: 
+          type: string
+          description: "Le type d'heures supplémentaires (ex: SFR_AMT_NOR_OVERTIME_R1)"
+        hours: { type: number, format: float }
+        motif: { type: string }
+        chefSecteurId: { type: integer, format: int64 }
+
+    OvertimeType:
+      type: object
+      properties:
+        code: { type: string, description: "Code unique (ex: SFR_AMT_NOR_OVERTIME_R1)" }
+        label: { type: string, description: "Libellé complet" }
+        ratePercent: { type: number, format: float, description: "Taux de majoration (%)" }
+
+    OvertimeSummary:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        agent_full_name: { type: string }
+        date_declaration: { type: string, format: date }
+        total_hours: { type: number }
+        status: { type: string }
+
+    OvertimeDetail:
+      allOf:
+        - $ref: '#/components/schemas/OvertimeSummary'
+        - type: object
+          properties:
+            motif: { type: string }
+            comments:
+              type: array
+              items: { $ref: '#/components/schemas/TimeComment' }
+
+    TimeComment:
+      type: object
+      properties:
+        id: { type: integer, format: int64 }
+        authorId: { type: integer, format: int64 }
+        authorName: { type: string }
+        content: { type: string }
+        createdAt: { type: string, format: date-time }
+
+    DashboardKpi:
+      type: object
+      properties:
+        teamSize: { type: integer }
+        absencesToday: { type: integer }
+        overtimeMonthHours: { type: number }

@@ -1,0 +1,2855 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Rubriques xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <Rubrique code="1010">
+    <LabelFr>Salaire de Base</LabelFr>
+    <LabelEn>Base Salary</LabelEn>
+    <Classification>GAIN_IMP</Classification>
+    <Template>base_rate</Template>
+    <Section>GAIN_IMP</Section>
+    <DisplayOrder>10</DisplayOrder>
+    <PrintOnPayslip>true</PrintOnPayslip>
+    <FormulaCode>BASE_SALARY</FormulaCode>
+    <LegacyCodes>SB01</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="5010">
+    <LabelFr>Avance sur salaire</LabelFr>
+    <LabelEn>Salary Advance</LabelEn>
+    <Classification>RET_VOLONT</Classification>
+    <Template>amount</Template>
+    <Section>RET</Section>
+    <DisplayOrder>50</DisplayOrder>
+    <PrintOnPayslip>true</PrintOnPayslip>
+    <LegacyCodes />
+  </Rubrique>
+  <Rubrique code="ABS_ALLAIT">
+    <LabelFr>Abs Allait</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_MNT_ABS_ALLAIT</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="ABS_AUT_NO">
+    <LabelFr>Abs Aut No</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_MNT_ABS_AUT_NO</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="ABS_AUT_PA">
+    <LabelFr>Abs Aut Pa</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_MNT_ABS_AUT_PA</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="ABS_CES">
+    <LabelFr>Abs Ces</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_MNT_ABS_CES</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="ABS_EMPLOI">
+    <LabelFr>Abs Emploi</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_MNT_ABS_EMPLOI</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="ABS_EVT_FA">
+    <LabelFr>Abs Evt Fa</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_MNT_ABS_EVT_FA</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="ABS_GREVE">
+    <LabelFr>Abs Greve</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_MNT_ABS_GREVE</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="ABS_MALADI">
+    <LabelFr>Abs Maladi</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_MNT_ABS_MALADI</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="ABS_MAL_PR">
+    <LabelFr>Abs Mal Pr</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_MNT_ABS_MAL_PR</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="ABS_MANDAT">
+    <LabelFr>Abs Mandat</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_MNT_ABS_MANDAT</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="ABS_MAP_CO">
+    <LabelFr>Abs Map Co</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_MNT_ABS_MAP_CO</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="ABS_MAP_DI">
+    <LabelFr>Abs Map Di</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_MNT_ABS_MAP_DI</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="ABS_MAP_EC">
+    <LabelFr>Abs Map Ec</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_MNT_ABS_MAP_EC</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="ABS_NON_NO">
+    <LabelFr>Abs Non No</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_MNT_ABS_NON_NO</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="ABS_NO_NOT">
+    <LabelFr>Abs No Not</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_MNT_ABS_NO_NOT</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="ABS_NOTIF">
+    <LabelFr>Abs Notif</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_MNT_ABS_NOTIF</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="ABS_PRISON">
+    <LabelFr>Abs Prison</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_MNT_ABS_PRISON</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="ABS_RECH_E">
+    <LabelFr>Abs Rech E</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_MNT_ABS_RECH_E</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="ABS_RECUP_">
+    <LabelFr>Abs Recup </LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_MNT_ABS_RECUP_</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="ABS_R_EMPL">
+    <LabelFr>Abs R Empl</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_MNT_ABS_R_EMPL</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="ABS_SABAT">
+    <LabelFr>Abs Sabat</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_MNT_ABS_SABAT</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="ABS_SYNDIC">
+    <LabelFr>Abs Syndic</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_MNT_ABS_SYNDIC</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="ACMPT_EXCE">
+    <LabelFr>Acmpt Exce</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_MNT_ACMPT_EXCE</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="ADVANCE_PR">
+    <LabelFr>Advance Pr</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_MNT_ADVANCE_PR</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="ALLOC_CP">
+    <LabelFr>Alloc Cp</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_TOT_ALLOC_CP</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="ALLOC_FAM">
+    <LabelFr>Alloc Fam</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_MNT_ALLOC_FAM,CGA_RTE_ALLOC_FAM</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="AN">
+    <LabelFr>An</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_TOT_BAS_AN</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="ANC">
+    <LabelFr>Ancienneté</LabelFr>
+    <Classification>GAIN_IMP</Classification>
+    <Template>base_rate</Template>
+    <Section>GAIN_IMP</Section>
+    <DisplayOrder>20</DisplayOrder>
+    <PrintOnPayslip>true</PrintOnPayslip>
+    <LegacyCodes>CGA_BAS_ANC,CGA_MNT_ANC,CGA_RTE_ANC</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="ANT_CP">
+    <LabelFr>Ant Cp</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_RTE_ANT_CP</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="APPOINT">
+    <LabelFr>Appoint</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_MNT_APPOINT,CGA_NBR_APPOINT,CGA_RTE_APPOINT</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="ARRONDI_MO">
+    <LabelFr>Arrondi Mo</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_MNT_ARRONDI_MO</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="AV_NAT">
+    <LabelFr>Avantage en nature</LabelFr>
+    <Classification>GAIN_IMP</Classification>
+    <Template>base_rate</Template>
+    <Section>GAIN_IMP</Section>
+    <DisplayOrder>40</DisplayOrder>
+    <PrintOnPayslip>true</PrintOnPayslip>
+    <LegacyCodes>CGA_BAS_AV_NAT,CGA_MNT_AV_NAT,CGA_RTE_AV_NAT,CGA_TOT_AV_NAT,CGA_TOT_BAS_AV_NAT</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="BASE_CNSS">
+    <LabelFr>Base Cnss</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_MNT_BASE_CNSS</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="BGD1">
+    <LabelFr>Bgd1</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_MNT_BGD1</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="BGD2">
+    <LabelFr>Bgd2</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_MNT_BGD2</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="BONUS_DEP">
+    <LabelFr>Bonus Dep</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_MNT_BONUS_DEP</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="BRUT">
+    <LabelFr>Total Brut</LabelFr>
+    <Classification>TOTAL</Classification>
+    <Template>base_rate</Template>
+    <Section>RECAP</Section>
+    <DisplayOrder>100</DisplayOrder>
+    <PrintOnPayslip>true</PrintOnPayslip>
+    <LegacyCodes>CGA_TOT_BRUT</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="BRUT_ALLOC">
+    <LabelFr>Brut Alloc</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_TOT_BRUT_ALLOC</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="BS_RTE_JCP">
+    <LabelFr>Bs Rte Jcp</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_TOT_BS_RTE_JCP</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="BS_RTE_JPR">
+    <LabelFr>Bs Rte Jpr</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_TOT_BS_RTE_JPR</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="CASI_RS">
+    <LabelFr>Indemnité de représentation/CASI</LabelFr>
+    <Classification>GAIN_IMP</Classification>
+    <Template>base_rate</Template>
+    <Section>GAIN_IMP</Section>
+    <DisplayOrder>90</DisplayOrder>
+    <PrintOnPayslip>true</PrintOnPayslip>
+    <LegacyCodes>CGA_MNT_CASI_RS</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="CFP_COMP">
+    <LabelFr>CFP (0.5%)</LabelFr>
+    <Classification>COT_PATR</Classification>
+    <Template>base_rate</Template>
+    <Section>COT_PATR</Section>
+    <DisplayOrder>430</DisplayOrder>
+    <PrintOnPayslip>true</PrintOnPayslip>
+    <LegacyCodes>CGA_BAS_CFP_COMP,CGA_MNT_CFP_COMP,CGA_RTE_CFP_COMP</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="CGA_TICKET">
+    <LabelFr>Cga Ticket</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_BAS_CGA_TICKET,CGA_MNT_CGA_TICKET</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="CMP_LOG_IM">
+    <LabelFr>Cmp Log Im</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_BAS_CMP_LOG_IM,CGA_MNT_CMP_LOG_IM,CGA_RTE_CMP_LOG_IM</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="CMP_LOG_NI">
+    <LabelFr>Cmp Log Ni</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_BAS_CMP_LOG_NI,CGA_MNT_CMP_LOG_NI,CGA_RTE_CMP_LOG_NI</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="CNAMGS">
+    <LabelFr>Cnamgs</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>COT_SAL</Section>
+    <DisplayOrder>210</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_BAS_CNAMGS</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="CNAMGS_COM">
+    <LabelFr>CNAMGS patronale (4.1%)</LabelFr>
+    <Classification>COT_PATR</Classification>
+    <Template>base_rate</Template>
+    <Section>COT_PATR</Section>
+    <DisplayOrder>410</DisplayOrder>
+    <PrintOnPayslip>true</PrintOnPayslip>
+    <LegacyCodes>CGA_MNT_CNAMGS_COM,CGA_RTE_CNAMGS_COM</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="CNAMGS_EMP">
+    <LabelFr>CNAMGS salariale (2%)</LabelFr>
+    <Classification>COT_SAL</Classification>
+    <Template>base_rate</Template>
+    <Section>COT_SAL</Section>
+    <DisplayOrder>310</DisplayOrder>
+    <PrintOnPayslip>true</PrintOnPayslip>
+    <LegacyCodes>CGA_MNT_CNAMGS_EMP,CGA_RTE_CNAMGS_EMP</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="CNSS">
+    <LabelFr>Cnss</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>COT_SAL</Section>
+    <DisplayOrder>200</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_TOT_BAS_CNSS</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="CNSS_COMP">
+    <LabelFr>CNSS patronale (18%)</LabelFr>
+    <Classification>COT_PATR</Classification>
+    <Template>base_rate</Template>
+    <Section>COT_PATR</Section>
+    <DisplayOrder>400</DisplayOrder>
+    <PrintOnPayslip>true</PrintOnPayslip>
+    <LegacyCodes>CGA_MNT_CNSS_COMP,CGA_RTE_CNSS_COMP</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="CNSS_COMP_SEV">
+    <LabelFr>CNSS patronale (18%)</LabelFr>
+    <Classification>COT_PATR</Classification>
+    <Template>base_rate</Template>
+    <Section>COT_PATR</Section>
+    <DisplayOrder>400</DisplayOrder>
+    <PrintOnPayslip>true</PrintOnPayslip>
+  </Rubrique>
+  <Rubrique code="CNSS_EMP">
+    <LabelFr>CNSS salariale (5%)</LabelFr>
+    <Classification>COT_SAL</Classification>
+    <Template>base_rate</Template>
+    <Section>COT_SAL</Section>
+    <DisplayOrder>300</DisplayOrder>
+    <PrintOnPayslip>true</PrintOnPayslip>
+    <LegacyCodes>CGA_MNT_CNSS_EMP,CGA_RTE_CNSS_EMP</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="CNSS_MOIS">
+    <LabelFr>Cnss Mois</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_BAS_CNSS_MOIS</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="CNSS_PR">
+    <LabelFr>Cnss Pr</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_MNT_CNSS_PR</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="COEF_ECART">
+    <LabelFr>Coef Ecart</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_RTE_COEF_ECART</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="COMP_ANNEX">
+    <LabelFr>Comp Annex</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_BAS_COMP_ANNEX,CGA_MNT_COMP_ANNEX,CGA_RTE_COMP_ANNEX</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="COMP_CP">
+    <LabelFr>Comp Cp</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_BAS_COMP_CP,CGA_MNT_COMP_CP,CGA_RTE_COMP_CP</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="COMP_EXP">
+    <LabelFr>Comp Exp</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_RTE_COMP_EXP</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="COMPL_INDI">
+    <LabelFr>Compl Indi</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_BAS_COMPL_INDI,CGA_MNT_COMPL_INDI,CGA_RTE_COMPL_INDI</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="COTIS_FNH">
+    <LabelFr>FNH (2%)</LabelFr>
+    <Classification>COT_PATR</Classification>
+    <Template>base_rate</Template>
+    <Section>COT_PATR</Section>
+    <DisplayOrder>420</DisplayOrder>
+    <PrintOnPayslip>true</PrintOnPayslip>
+    <LegacyCodes>CGA_BAS_COTIS_FNH,CGA_MNT_COTIS_FNH,CGA_RTE_COTIS_FNH</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="CP_ASTR">
+    <LabelFr>Cp Astr</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_BAS_CP_ASTR,CGA_MNT_CP_ASTR,CGA_RTE_CP_ASTR</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="CP_MOIS">
+    <LabelFr>Cp Mois</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_BAS_CP_MOIS,CGA_MNT_CP_MOIS,CGA_RTE_CP_MOIS</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="CP_MOIS2">
+    <LabelFr>Cp Mois2</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_BAS_CP_MOIS2,CGA_MNT_CP_MOIS2,CGA_RTE_CP_MOIS2</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="CP_QUART">
+    <LabelFr>Cp Quart</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_BAS_CP_QUART,CGA_MNT_CP_QUART,CGA_RTE_CP_QUART</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="CPTA_REGLE">
+    <LabelFr>Cpta Regle</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_MNT_CPTA_REGLE</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="CP_THE">
+    <LabelFr>Cp The</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_TOT_BAS_CP_THE</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="EAU_ELEC">
+    <LabelFr>Eau Elec</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_BAS_EAU_ELEC,CGA_MNT_EAU_ELEC,CGA_RTE_EAU_ELEC</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="EAU_ELEC_N">
+    <LabelFr>Eau Elec N</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>GAIN_NIMP</Section>
+    <DisplayOrder>600</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_MNT_EAU_ELEC_N</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="ETP_ANC">
+    <LabelFr>Etp Anc</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_MNT_ETP_ANC</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="ETP_FONCTI">
+    <LabelFr>Etp Foncti</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_MNT_ETP_FONCTI</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="ETP_ICCA2">
+    <LabelFr>Etp Icca2</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_MNT_ETP_ICCA2</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="ETP_INDEM_">
+    <LabelFr>Etp Indem </LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_MNT_ETP_INDEM_</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="ETP_PRIME_">
+    <LabelFr>Etp Prime </LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_MNT_ETP_PRIME_</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="ETP_PRM_AS">
+    <LabelFr>Etp Prm As</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_MNT_ETP_PRM_AS</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="ETP_QUART">
+    <LabelFr>Etp Quart</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_MNT_ETP_QUART</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="ETP_SAL">
+    <LabelFr>Etp Sal</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_MNT_ETP_SAL</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="EXON_CNSS">
+    <LabelFr>Exon Cnss</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_TOT_EXON_CNSS</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="EXPATR">
+    <LabelFr>Expatr</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_BAS_EXPATR,CGA_MNT_EXPATR</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="FONCTION">
+    <LabelFr>Indemnité de fonction</LabelFr>
+    <Classification>GAIN_IMP</Classification>
+    <Template>base_rate</Template>
+    <Section>GAIN_IMP</Section>
+    <DisplayOrder>100</DisplayOrder>
+    <PrintOnPayslip>true</PrintOnPayslip>
+    <LegacyCodes>CGA_BAS_FONCTION,CGA_MNT_FONCTION,CGA_RTE_FONCTION</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="GAIN_E">
+    <LabelFr>Gain E</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_TOT_BAS_GAIN_E</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="GRAT">
+    <LabelFr>Grat</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_BAS_GRAT,CGA_MNT_GRAT,CGA_RTE_GRAT</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="GRAT_GLOBA">
+    <LabelFr>Grat Globa</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_BAS_GRAT_GLOBA,CGA_MNT_GRAT_GLOBA,CGA_RTE_GRAT_GLOBA</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="GRATIF">
+    <LabelFr>Gratif</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_TOT_BAS_GRATIF</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="GRAT_NIMPO">
+    <LabelFr>Grat Nimpo</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_MNT_GRAT_NIMPO</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="HRS">
+    <LabelFr>Hrs</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_RTE_HRS</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="HRS_ABS_NP">
+    <LabelFr>Hrs Abs Np</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_TOT_HRS_ABS_NP</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="HRS_ABS_PA">
+    <LabelFr>Hrs Abs Pa</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_TOT_HRS_ABS_PA</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="HRS_PRES_E">
+    <LabelFr>Hrs Pres E</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_TOT_HRS_PRES_E</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="HRS_TRAV_E">
+    <LabelFr>Hrs Trav E</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_TOT_HRS_TRAV_E</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="ICBV_CALC">
+    <LabelFr>Icbv Calc</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_NBR_ICBV_CALC</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="ICCA1">
+    <LabelFr>Icca1</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_MNT_ICCA1</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="ICCA2">
+    <LabelFr>Icca2</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_BAS_ICCA2,CGA_MNT_ICCA2,CGA_RTE_ICCA2</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="ICCPA">
+    <LabelFr>Iccpa</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_BAS_ICCPA,CGA_MNT_ICCPA,CGA_RTE_ICCPA</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="ICCPL_IMP">
+    <LabelFr>Iccpl Imp</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_BAS_ICCPL_IMP,CGA_MNT_ICCPL_IMP,CGA_RTE_ICCPL_IMP</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="ICCPL_NIMP">
+    <LabelFr>Iccpl Nimp</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_BAS_ICCPL_NIMP,CGA_MNT_ICCPL_NIMP,CGA_RTE_ICCPL_NIMP</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="ICCP_NI">
+    <LabelFr>Iccp Ni</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_BAS_ICCP_NI,CGA_MNT_ICCP_NI,CGA_RTE_ICCP_NI</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="ICCPT">
+    <LabelFr>Iccpt</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_BAS_ICCPT,CGA_MNT_ICCPT,CGA_RTE_ICCPT</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="ICCPV_IMP">
+    <LabelFr>Iccpv Imp</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_BAS_ICCPV_IMP,CGA_MNT_ICCPV_IMP,CGA_RTE_ICCPV_IMP</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="ICCPV_NIMP">
+    <LabelFr>Iccpv Nimp</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_BAS_ICCPV_NIMP,CGA_MNT_ICCPV_NIMP,CGA_RTE_ICCPV_NIMP</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="IDEM_FORM">
+    <LabelFr>Indemnité de formation</LabelFr>
+    <Classification>GAIN_IMP</Classification>
+    <Template>base_rate</Template>
+    <Section>GAIN_IMP</Section>
+    <DisplayOrder>110</DisplayOrder>
+    <PrintOnPayslip>true</PrintOnPayslip>
+    <LegacyCodes>CGA_BAS_IDEM_FORM</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="ID_VEH_IMP">
+    <LabelFr>Id Veh Imp</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_BAS_ID_VEH_IMP,CGA_MNT_ID_VEH_IMP,CGA_RTE_ID_VEH_IMP</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="ID_VEHI_NI">
+    <LabelFr>Id Vehi Ni</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_RTE_ID_VEHI_NI</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="ID_VEH_NI">
+    <LabelFr>Id Veh Ni</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_BAS_ID_VEH_NI,CGA_MNT_ID_VEH_NI</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="ID_VEH_TEO">
+    <LabelFr>Id Veh Teo</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_BAS_ID_VEH_TEO</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="IMMO_BICIG">
+    <LabelFr>Immo Bicig</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_BAS_IMMO_BICIG</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="IN_ABS_ALL">
+    <LabelFr>In Abs All</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_MNT_IN_ABS_ALL</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="IND_ABS_CS">
+    <LabelFr>Ind Abs Cs</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_MNT_IND_ABS_CS</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="IND_ABS_EM">
+    <LabelFr>Ind Abs Em</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_MNT_IND_ABS_EM</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="INDDEP_RET">
+    <LabelFr>Inddep Ret</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_MNT_INDDEP_RET</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="IND_DOMEST">
+    <LabelFr>Ind Domest</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_BAS_IND_DOMEST,CGA_MNT_IND_DOMEST,CGA_RTE_IND_DOMEST</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="INDEM_ASTR">
+    <LabelFr>Indem Astr</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_BAS_INDEM_ASTR,CGA_MNT_INDEM_ASTR</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="INDEM_CAIS">
+    <LabelFr>Indem Cais</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_BAS_INDEM_CAIS,CGA_MNT_INDEM_CAIS,CGA_RTE_INDEM_CAIS</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="INDEM_COMP">
+    <LabelFr>Indem Comp</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_BAS_INDEM_COMP,CGA_MNT_INDEM_COMP,CGA_RTE_INDEM_COMP</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="INDEM_FORM">
+    <LabelFr>Indem Form</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_MNT_INDEM_FORM,CGA_RTE_INDEM_FORM</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="INDEM_ICBV">
+    <LabelFr>Indem Icbv</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_MNT_INDEM_ICBV</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="INDEM_IMP">
+    <LabelFr>Indem Imp</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_TOT_INDEM_IMP</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="INDEM_ISOL">
+    <LabelFr>Indem Isol</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_BAS_INDEM_ISOL,CGA_MNT_INDEM_ISOL</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="INDEM_LOG">
+    <LabelFr>Indem Log</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>GAIN_NIMP</Section>
+    <DisplayOrder>610</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_BAS_INDEM_LOG,CGA_MNT_INDEM_LOG</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="INDEM_LOGT">
+    <LabelFr>Indem Logt</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_BAS_INDEM_LOGT</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="INDEM_PREA">
+    <LabelFr>Indemnité de préavis</LabelFr>
+    <Classification>GAIN_IMP</Classification>
+    <Template>base_rate</Template>
+    <Section>GAIN_IMP</Section>
+    <DisplayOrder>130</DisplayOrder>
+    <PrintOnPayslip>true</PrintOnPayslip>
+    <LegacyCodes>CGA_BAS_INDEM_PREA,CGA_MNT_INDEM_PREA,CGA_RTE_INDEM_PREA</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="INDEM_QUAR">
+    <LabelFr>Indem Quar</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_BAS_INDEM_QUAR,CGA_MNT_INDEM_QUAR</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="INDEM_REPR">
+    <LabelFr>Indemnité de représentation</LabelFr>
+    <Classification>GAIN_IMP</Classification>
+    <Template>base_rate</Template>
+    <Section>GAIN_IMP</Section>
+    <DisplayOrder>120</DisplayOrder>
+    <PrintOnPayslip>true</PrintOnPayslip>
+    <LegacyCodes>CGA_BAS_INDEM_REPR,CGA_MNT_INDEM_REPR,CGA_RTE_INDEM_REPR</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="INDEM_SAL">
+    <LabelFr>Indem Sal</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_BAS_INDEM_SAL,CGA_MNT_INDEM_SAL,CGA_RTE_INDEM_SAL</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="INDEM_STAG">
+    <LabelFr>Indem Stag</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_MNT_INDEM_STAG</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="INDEM_STAGE">
+    <LabelFr>Indem Stage</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_BAS_INDEM_STAGE,CGA_RTE_INDEM_STAGE</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="INDEM_TRA">
+    <LabelFr>Indem Tra</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_BAS_INDEM_TRA,CGA_MNT_INDEM_TRA,CGA_RTE_INDEM_TRA</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="INDEM_TRAN">
+    <LabelFr>Indemnité de transport</LabelFr>
+    <Classification>GAIN_NIMP</Classification>
+    <Template>base_rate</Template>
+    <Section>GAIN_NIMP</Section>
+    <DisplayOrder>50</DisplayOrder>
+    <PrintOnPayslip>true</PrintOnPayslip>
+    <LegacyCodes>CGA_BAS_INDEM_TRAN,CGA_MNT_INDEM_TRAN,CGA_NBR_INDEM_TRAN,CGA_RTE_INDEM_TRAN</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="INDE_NI_CP">
+    <LabelFr>Inde Ni Cp</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_BAS_INDE_NI_CP</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="IND_ENSGMT">
+    <LabelFr>Ind Ensgmt</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_BAS_IND_ENSGMT,CGA_MNT_IND_ENSGMT,CGA_RTE_IND_ENSGMT</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="IND_LOG_NO">
+    <LabelFr>Indemnité logement</LabelFr>
+    <Classification>GAIN_IMP</Classification>
+    <Template>base_rate</Template>
+    <Section>GAIN_IMP</Section>
+    <DisplayOrder>70</DisplayOrder>
+    <PrintOnPayslip>true</PrintOnPayslip>
+    <LegacyCodes>CGA_BAS_IND_LOG_NO,CGA_MNT_IND_LOG_NO,CGA_RTE_IND_LOG_NO</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="INDM_TRAN">
+    <LabelFr>Indm Tran</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_MNT_INDM_TRAN,CGA_RTE_INDM_TRAN</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="IND_NI_CP">
+    <LabelFr>Ind Ni Cp</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_TOT_IND_NI_CP</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="IND_NIM_CP">
+    <LabelFr>Ind Nim Cp</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_BAS_IND_NIM_CP,CGA_MNT_IND_NIM_CP,CGA_RTE_IND_NIM_CP</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="IND_N_IMP">
+    <LabelFr>Ind N Imp</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_TOT_IND_N_IMP</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="IND_NIMP_1">
+    <LabelFr>Ind Nimp 1</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_TOT_IND_NIMP_1</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="IND_REG_TR">
+    <LabelFr>Ind Reg Tr</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_MNT_IND_REG_TR</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="IND_RE_REG">
+    <LabelFr>Ind Re Reg</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_BAS_IND_RE_REG,CGA_MNT_IND_RE_REG,CGA_RTE_IND_RE_REG</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="IND_RESP">
+    <LabelFr>Ind Resp</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_BAS_IND_RESP,CGA_MNT_IND_RESP,CGA_RTE_IND_RESP</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="IRPP">
+    <LabelFr>Irpp</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>IRPP</Section>
+    <DisplayOrder>310</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_BAS_IRPP,CGA_MNT_IRPP,CGA_TOT_BAS_IRPP</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="ISR">
+    <LabelFr>IRPP / ISR</LabelFr>
+    <Classification>COT_SAL</Classification>
+    <Template>base_rate</Template>
+    <Section>IRPP</Section>
+    <DisplayOrder>330</DisplayOrder>
+    <PrintOnPayslip>true</PrintOnPayslip>
+    <LegacyCodes>CGA_TOT_BAS_ISR</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="ISR_IMP">
+    <LabelFr>Isr Imp</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_BAS_ISR_IMP,CGA_MNT_ISR_IMP,CGA_RTE_ISR_IMP</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="ISR_NIMP">
+    <LabelFr>Isr Nimp</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_BAS_ISR_NIMP,CGA_MNT_ISR_NIMP,CGA_RTE_ISR_NIMP</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="ISR_TOT">
+    <LabelFr>Isr Tot</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_BAS_ISR_TOT,CGA_MNT_ISR_TOT,CGA_RTE_ISR_TOT</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="JOUR_CP">
+    <LabelFr>Jour Cp</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_RTE_JOUR_CP</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="JOUR_PRES">
+    <LabelFr>Jour Pres</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_RTE_JOUR_PRES</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="JR_O_CP_MOI">
+    <LabelFr>Jr O Cp Moi</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_NB_JR_O_CP_MOI</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="JR_OUV_POSE">
+    <LabelFr>Jr Ouv Pose</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_NB_JR_OUV_POSE</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="LITIGE">
+    <LabelFr>Litige</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_MNT_LITIGE</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="LOG_IMP">
+    <LabelFr>Log Imp</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>GAIN_IMP</Section>
+    <DisplayOrder>40</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_RTE_LOG_IMP</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="LOG_IMP_CO">
+    <LabelFr>Log Imp Co</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_MNT_LOG_IMP_CO</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="LOG_IMP_CP">
+    <LabelFr>Log Imp Cp</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_BAS_LOG_IMP_CP,CGA_RTE_LOG_IMP_CP</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="LOG_N_CP">
+    <LabelFr>Log N Cp</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_BAS_LOG_N_CP,CGA_MNT_LOG_N_CP,CGA_RTE_LOG_N_CP</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="LOG_T_NIMP">
+    <LabelFr>Indemnité logement (non imposable)</LabelFr>
+    <Classification>GAIN_NIMP</Classification>
+    <Template>base_rate</Template>
+    <Section>GAIN_NIMP</Section>
+    <DisplayOrder>60</DisplayOrder>
+    <PrintOnPayslip>true</PrintOnPayslip>
+    <LegacyCodes>CGA_MNT_LOG_T_NIMP</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="LOGT_T_IMP">
+    <LabelFr>Logt T Imp</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_MNT_LOGT_T_IMP</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="MAJO_HR_F">
+    <LabelFr>Majo Hr F</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_MNT_MAJO_HR_F,CGA_NBR_MAJO_HR_F,CGA_RTE_MAJO_HR_F</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="MAJO_HRS_F">
+    <LabelFr>Majo Hrs F</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_MNT_MAJO_HRS_F,CGA_NBR_MAJO_HRS_F,CGA_RTE_MAJO_HRS_F</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="MAJO_HRS_N">
+    <LabelFr>Majo Hrs N</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_MNT_MAJO_HRS_N,CGA_NBR_MAJO_HRS_N</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="MAX">
+    <LabelFr>Max</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_RTE_MAX</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="MED_W">
+    <LabelFr>Med W</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_MNT_MED_W</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="MOBILITE">
+    <LabelFr>Mobilite</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_MNT_MOBILITE</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="MOIS_SUIVA">
+    <LabelFr>Mois Suiva</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_BAS_MOIS_SUIVA,CGA_MNT_MOIS_SUIVA,CGA_RTE_MOIS_SUIVA</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="MONTAN_ISR">
+    <LabelFr>Montan Isr</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_TOT_MONTAN_ISR</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="NET">
+    <LabelFr>Net imposable</LabelFr>
+    <Classification>TOTAL</Classification>
+    <Template>base_rate</Template>
+    <Section>RECAP</Section>
+    <DisplayOrder>910</DisplayOrder>
+    <PrintOnPayslip>true</PrintOnPayslip>
+    <LegacyCodes>CGA_TOT_NET</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="NET_FISCAL">
+    <LabelFr>SALAIRE NET</LabelFr>
+    <Classification>TOTAL</Classification>
+    <Template>amount</Template>
+    <Section>RECAP</Section>
+    <DisplayOrder>400</DisplayOrder>
+    <PrintOnPayslip>true</PrintOnPayslip>
+  </Rubrique>
+  <Rubrique code="NET_MOIS">
+    <LabelFr>Net à payer</LabelFr>
+    <Classification>TOTAL</Classification>
+    <Template>base_rate</Template>
+    <Section>RECAP</Section>
+    <DisplayOrder>920</DisplayOrder>
+    <PrintOnPayslip>true</PrintOnPayslip>
+    <LegacyCodes>CGA_TOT_NET_MOIS</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="PAIE_ANNUEL">
+    <LabelFr>Paie Annuel</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_NB_PAIE_ANNUEL</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="PANIER">
+    <LabelFr>Panier</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_NBR_PANIER,CGA_RTE_PANIER</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="PART_FISCAL">
+    <LabelFr>Part Fiscal</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_NB_PART_FISCAL</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="PCTA_NIMP_">
+    <LabelFr>Pcta Nimp </LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_MNT_PCTA_NIMP_</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="PERMAN">
+    <LabelFr>Perman</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_BAS_PERMAN,CGA_MNT_PERMAN</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="PERMANENCE">
+    <LabelFr>Permanence</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_RTE_PERMANENCE</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="PR_CASI_PCC">
+    <LabelFr>Pr Casi Pcc</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_BAS_PR_CASI_PCC,CGA_MNT_PR_CASI_PCC</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="PR_CNT_ACT">
+    <LabelFr>Pr Cnt Act</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_BAS_PR_CNT_ACT,CGA_MNT_PR_CNT_ACT,CGA_RTE_PR_CNT_ACT</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="PR_COVID19">
+    <LabelFr>Pr Covid19</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_MNT_PR_COVID19</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="PREAVI">
+    <LabelFr>Preavi</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_TOT_BAS_PREAVI</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="PRERET_CAR">
+    <LabelFr>Preret Car</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_BAS_PRERET_CAR,CGA_MNT_PRERET_CAR</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="PRERETRAIT">
+    <LabelFr>Preretrait</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_BAS_PRERETRAIT,CGA_MNT_PRERETRAIT,CGA_RTE_PRERETRAIT</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="P_RET_EP_P">
+    <LabelFr>P Ret Ep P</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_BAS_P_RET_EP_P,CGA_MNT_P_RET_EP_P,CGA_RTE_P_RET_EP_P</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="PRET_EP_PR">
+    <LabelFr>Prêt épargne (retenue)</LabelFr>
+    <Classification>RET_VOLONT</Classification>
+    <Template>base_rate</Template>
+    <Section>RET</Section>
+    <DisplayOrder>200</DisplayOrder>
+    <PrintOnPayslip>true</PrintOnPayslip>
+    <LegacyCodes>CGA_BAS_PRET_EP_PR,CGA_MNT_PRET_EP_PR</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="PRET_EQUIP">
+    <LabelFr>Pret Equip</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_BAS_PRET_EQUIP,CGA_MNT_PRET_EQUIP</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="PRET_EXCEP">
+    <LabelFr>Pret Excep</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_BAS_PRET_EXCEP,CGA_MNT_PRET_EXCEP</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="PRET_EXT_C">
+    <LabelFr>Pret Ext C</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_TOT_PRET_EXT_C</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="PRET_GAT">
+    <LabelFr>Pret Gat</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_MNT_PRET_GAT</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="PRET_RCM">
+    <LabelFr>Pret Rcm</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_MNT_PRET_RCM</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="PRET_SAIS1">
+    <LabelFr>Pret Sais1</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_BAS_PRET_SAIS1,CGA_MNT_PRET_SAIS1</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="PRET_SAIS2">
+    <LabelFr>Pret Sais2</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_BAS_PRET_SAIS2,CGA_MNT_PRET_SAIS2</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="PRET_SANTE">
+    <LabelFr>Pret Sante</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_BAS_PRET_SANTE,CGA_MNT_PRET_SANTE</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="PRET_STATU">
+    <LabelFr>Pret Statu</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_BAS_PRET_STATU,CGA_MNT_PRET_STATU</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="PRET_VEHI">
+    <LabelFr>Pret Vehi</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_BAS_PRET_VEHI,CGA_MNT_PRET_VEHI</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="PRET_VEHIC">
+    <LabelFr>Pret Vehic</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_BAS_PRET_VEHIC,CGA_MNT_PRET_VEHIC</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="PR_FINATR2">
+    <LabelFr>Pr Finatr2</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_BAS_PR_FINATR2,CGA_MNT_PR_FINATR2</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="PR_FINATRA">
+    <LabelFr>Pr Finatra</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_BAS_PR_FINATRA,CGA_MNT_PR_FINATRA</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="PR_GOBALE">
+    <LabelFr>Pr Gobale</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_MNT_PR_GOBALE</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="PRIME_ASTR">
+    <LabelFr>Prime Astr</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_RTE_PRIME_ASTR</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="PRIME_COMP">
+    <LabelFr>Prime Comp</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_BAS_PRIME_COMP,CGA_MNT_PRIME_COMP</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="PRIME_EXP">
+    <LabelFr>Prime Exp</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_RTE_PRIME_EXP</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="PRIME_INTE">
+    <LabelFr>Prime Inte</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_MNT_PRIME_INTE</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="PRIME_ISOL">
+    <LabelFr>Prime Isol</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_RTE_PRIME_ISOL</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="PRIME_PANI">
+    <LabelFr>Prime Pani</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_NBR_PRIME_PANI</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="PRIME_W_EX">
+    <LabelFr>Prime W Ex</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_MNT_PRIME_W_EX</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="PR_IMMO_BICIG">
+    <LabelFr>Pr Immo Bicig</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_MNT_PR_IMMO_BICIG</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="PRIM_RELEV">
+    <LabelFr>Prim Relev</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_MNT_PRIM_RELEV</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="PR_JEUN_CA">
+    <LabelFr>Pr Jeun Ca</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_BAS_PR_JEUN_CA,CGA_MNT_PR_JEUN_CA</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="PRM_ASSIDU">
+    <LabelFr>Prime d'assiduité</LabelFr>
+    <Classification>GAIN_IMP</Classification>
+    <Template>base_rate</Template>
+    <Section>GAIN_IMP</Section>
+    <DisplayOrder>30</DisplayOrder>
+    <PrintOnPayslip>true</PrintOnPayslip>
+    <LegacyCodes>CGA_BAS_PRM_ASSIDU,CGA_MNT_PRM_ASSIDU,CGA_RTE_PRM_ASSIDU</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="PRM_MOBILI">
+    <LabelFr>Prm Mobili</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_MNT_PRM_MOBILI</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="PRM_RESULT">
+    <LabelFr>Prm Result</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_MNT_PRM_RESULT</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="PR_NIMPOS">
+    <LabelFr>Pr Nimpos</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_MNT_PR_NIMPOS</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="PRO_CNSS_C">
+    <LabelFr>Pro Cnss C</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_MNT_PRO_CNSS_C</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="PRO_CP_S1">
+    <LabelFr>Pro Cp S1</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_MNT_PRO_CP_S1</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="PRO_IRPP_C">
+    <LabelFr>Pro Irpp C</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_MNT_PRO_IRPP_C</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="PRO_TCS_CP">
+    <LabelFr>Pro Tcs Cp</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_MNT_PRO_TCS_CP</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="PROV_ARRE2">
+    <LabelFr>Prov Arre2</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_BAS_PROV_ARRE2,CGA_MNT_PROV_ARRE2,CGA_RTE_PROV_ARRE2</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="PROV_ASSUR">
+    <LabelFr>Prov Assur</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_BAS_PROV_ASSUR,CGA_MNT_PROV_ASSUR,CGA_RTE_PROV_ASSUR</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="PROV_ASTRE">
+    <LabelFr>Prov Astre</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_BAS_PROV_ASTRE,CGA_MNT_PROV_ASTRE,CGA_RTE_PROV_ASTRE</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="PROV_BGD_2">
+    <LabelFr>Prov Bgd 2</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_MNT_PROV_BGD_2,CGA_RTE_PROV_BGD_2</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="PROV_BGD2">
+    <LabelFr>Prov Bgd2</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_BAS_PROV_BGD2</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="PROV_CP_BG">
+    <LabelFr>Prov Cp Bg</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_BAS_PROV_CP_BG,CGA_MNT_PROV_CP_BG,CGA_RTE_PROV_CP_BG</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="PROV_CP_C">
+    <LabelFr>Prov Cp C</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_MNT_PROV_CP_C</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="PROV_CP_CA">
+    <LabelFr>Prov Cp Ca</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_BAS_PROV_CP_CA,CGA_RTE_PROV_CP_CA</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="PROV_CP_E">
+    <LabelFr>Prov Cp E</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_MNT_PROV_CP_E</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="PROV_CP_EA">
+    <LabelFr>Prov Cp Ea</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_BAS_PROV_CP_EA</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="PROV_CP_EP">
+    <LabelFr>Prov Cp Ep</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_BAS_PROV_CP_EP,CGA_MNT_PROV_CP_EP,CGA_RTE_PROV_CP_EP</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="PROV_CP_LO">
+    <LabelFr>Prov Cp Lo</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_BAS_PROV_CP_LO,CGA_MNT_PROV_CP_LO,CGA_RTE_PROV_CP_LO</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="PROV_CP_RE">
+    <LabelFr>Prov Cp Re</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_BAS_PROV_CP_RE,CGA_MNT_PROV_CP_RE,CGA_RTE_PROV_CP_RE</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="PROV_CP_S1">
+    <LabelFr>Prov Cp S1</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_BAS_PROV_CP_S1,CGA_MNT_PROV_CP_S1,CGA_RTE_PROV_CP_S1</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="PROV_CP_UGB">
+    <LabelFr>Prov Cp Ugb</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_BAS_PROV_CP_UGB,CGA_MNT_PROV_CP_UGB,CGA_RTE_PROV_CP_UGB</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="PROV_CP_UGB2">
+    <LabelFr>Prov Cp Ugb2</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_BAS_PROV_CP_UGB2,CGA_MNT_PROV_CP_UGB2,CGA_RTE_PROV_CP_UGB2</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="PROV_CP_VE">
+    <LabelFr>Prov Cp Ve</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_BAS_PROV_CP_VE,CGA_MNT_PROV_CP_VE,CGA_RTE_PROV_CP_VE</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="PROV_DEPL_">
+    <LabelFr>Prov Depl </LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_BAS_PROV_DEPL_,CGA_MNT_PROV_DEPL_,CGA_RTE_PROV_DEPL_</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="PROV_DERET">
+    <LabelFr>Prov Deret</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_MNT_PROV_DERET</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="PROV_EP_RC">
+    <LabelFr>Prov Ep Rc</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_BAS_PROV_EP_RC,CGA_MNT_PROV_EP_RC,CGA_RTE_PROV_EP_RC</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="PROV_EP_RS">
+    <LabelFr>Prov Ep Rs</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_BAS_PROV_EP_RS,CGA_MNT_PROV_EP_RS,CGA_RTE_PROV_EP_RS</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="PROV_EQUIP">
+    <LabelFr>Prov Equip</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_BAS_PROV_EQUIP,CGA_MNT_PROV_EQUIP,CGA_RTE_PROV_EQUIP</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="PROV_FINA2">
+    <LabelFr>Prov Fina2</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_BAS_PROV_FINA2,CGA_MNT_PROV_FINA2,CGA_RTE_PROV_FINA2</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="PROV_FINAT">
+    <LabelFr>Prov Finat</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_BAS_PROV_FINAT,CGA_MNT_PROV_FINAT,CGA_RTE_PROV_FINAT</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="PROV_IDNIM">
+    <LabelFr>Prov Idnim</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_MNT_PROV_IDNIM,CGA_RTE_PROV_IDNIM</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="PROV_ISR">
+    <LabelFr>Prov Isr</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_MNT_PROV_ISR</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="PROV_JC_CP">
+    <LabelFr>Prov Jc Cp</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_BAS_PROV_JC_CP,CGA_MNT_PROV_JC_CP,CGA_RTE_PROV_JC_CP</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="PROV_LITIG">
+    <LabelFr>Prov Litig</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_BAS_PROV_LITIG,CGA_MNT_PROV_LITIG,CGA_RTE_PROV_LITIG</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="PROV_LOYER">
+    <LabelFr>Prov Loyer</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_BAS_PROV_LOYER,CGA_MNT_PROV_LOYER,CGA_RTE_PROV_LOYER</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="PROV_PECUL">
+    <LabelFr>Prov Pecul</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_BAS_PROV_PECUL,CGA_MNT_PROV_PECUL,CGA_RTE_PROV_PECUL</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="PROV_PEE_C">
+    <LabelFr>Prov Pee C</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_BAS_PROV_PEE_C,CGA_MNT_PROV_PEE_C,CGA_RTE_PROV_PEE_C</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="PROV_PR_EX">
+    <LabelFr>Prov Pr Ex</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_BAS_PROV_PR_EX,CGA_MNT_PROV_PR_EX,CGA_RTE_PROV_PR_EX</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="PROV_PR_PCC_CP">
+    <LabelFr>Prov Pr Pcc Cp</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_BAS_PROV_PR_PCC_CP,CGA_MNT_PROV_PR_PCC_CP,CGA_RTE_PROV_PR_PCC_CP</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="PROV_PR_ST">
+    <LabelFr>Prov Pr St</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_BAS_PROV_PR_ST,CGA_MNT_PROV_PR_ST,CGA_RTE_PROV_PR_ST</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="PROV_RCPLT">
+    <LabelFr>Prov Rcplt</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_BAS_PROV_RCPLT,CGA_MNT_PROV_RCPLT,CGA_RTE_PROV_RCPLT</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="PROV_RET_P">
+    <LabelFr>Prov Ret P</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_MNT_PROV_RET_P</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="PROV_R_F_C">
+    <LabelFr>Prov R F C</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_MNT_PROV_R_F_C</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="PROV_S_ACT">
+    <LabelFr>Prov S Act</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_BAS_PROV_S_ACT,CGA_MNT_PROV_S_ACT,CGA_RTE_PROV_S_ACT</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="PROV_SANTE">
+    <LabelFr>Prov Sante</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_BAS_PROV_SANTE,CGA_MNT_PROV_SANTE,CGA_RTE_PROV_SANTE</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="PROV_SOGA1">
+    <LabelFr>Prov Soga1</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_BAS_PROV_SOGA1,CGA_MNT_PROV_SOGA1,CGA_RTE_PROV_SOGA1</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="PROV_SOGAC">
+    <LabelFr>Prov Sogac</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_BAS_PROV_SOGAC,CGA_MNT_PROV_SOGAC,CGA_RTE_PROV_SOGAC</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="PROV_TICKE">
+    <LabelFr>Prov Ticke</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_BAS_PROV_TICKE,CGA_MNT_PROV_TICKE,CGA_RTE_PROV_TICKE</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="PROV_VEHIC">
+    <LabelFr>Prov Vehic</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_BAS_PROV_VEHIC,CGA_MNT_PROV_VEHIC,CGA_RTE_PROV_VEHIC</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="PR_SOGACA1">
+    <LabelFr>Pr Sogaca1</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_BAS_PR_SOGACA1,CGA_MNT_PR_SOGACA1</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="PR_SOGACA2">
+    <LabelFr>Pr Sogaca2</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_BAS_PR_SOGACA2,CGA_MNT_PR_SOGACA2</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="PR_UGB">
+    <LabelFr>Pr Ugb</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_BAS_PR_UGB,CGA_MNT_PR_UGB</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="PR_UGB2">
+    <LabelFr>Pr Ugb2</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_BAS_PR_UGB2,CGA_MNT_PR_UGB2</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="PRV_LOG_IM">
+    <LabelFr>Prv Log Im</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_BAS_PRV_LOG_IM,CGA_MNT_PRV_LOG_IM,CGA_RTE_PRV_LOG_IM</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="PRV_VEH_IM">
+    <LabelFr>Prv Veh Im</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_BAS_PRV_VEH_IM,CGA_MNT_PRV_VEH_IM,CGA_RTE_PRV_VEH_IM</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="PR_W_EX_NI">
+    <LabelFr>Pr W Ex Ni</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_MNT_PR_W_EX_NI</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="QUART">
+    <LabelFr>Quart</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_RTE_QUART</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="QUINZAINE">
+    <LabelFr>Quinzaine</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_MNT_QUINZAINE</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="RAP_CP_MOI">
+    <LabelFr>Rap Cp Moi</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_MNT_RAP_CP_MOI</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="RCM_GRAT">
+    <LabelFr>Rcm Grat</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_MNT_RCM_GRAT</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="RCM_TRAV">
+    <LabelFr>Rcm Trav</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_MNT_RCM_TRAV</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="R_COT_CASI">
+    <LabelFr>R Cot Casi</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_MNT_R_COT_CASI</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="REMB_ERS_C">
+    <LabelFr>Remb Ers C</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_MNT_REMB_ERS_C</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="REMB_GRAT">
+    <LabelFr>Remb Grat</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_MNT_REMB_GRAT</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="RENDEMT">
+    <LabelFr>Rendemt</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_MNT_RENDEMT</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="RENTE_IP">
+    <LabelFr>Rente Ip</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_BAS_RENTE_IP,CGA_MNT_RENTE_IP,CGA_RTE_RENTE_IP</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="REPRES_LOC">
+    <LabelFr>Repres Loc</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_BAS_REPRES_LOC,CGA_MNT_REPRES_LOC,CGA_RTE_REPRES_LOC</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="REPRISE_AR">
+    <LabelFr>Reprise Ar</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_MNT_REPRISE_AR</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="RET_ANT_CP">
+    <LabelFr>Ret Ant Cp</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_BAS_RET_ANT_CP,CGA_MNT_RET_ANT_CP,CGA_RTE_RET_ANT_CP</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="RET_ASSUR_">
+    <LabelFr>Ret Assur </LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_BAS_RET_ASSUR_</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="RET_ASS_VE">
+    <LabelFr>Ret Ass Ve</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_MNT_RET_ASS_VE</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="RET_BR_CP">
+    <LabelFr>Ret Br Cp</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_TOT_RET_BR_CP</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="RET_CHEQUE">
+    <LabelFr>Ret Cheque</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_BAS_RET_CHEQUE,CGA_MNT_RET_CHEQUE</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="RET_CP">
+    <LabelFr>Ret Cp</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_MNT_RET_CP</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="RET_EAU_EL">
+    <LabelFr>Ret Eau El</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_MNT_RET_EAU_EL</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="RET_EN">
+    <LabelFr>Ret En</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_TOT_BAS_RET_EN</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="RETEN_TV">
+    <LabelFr>Reten Tv</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_MNT_RETEN_TV</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="RET_EPARGN">
+    <LabelFr>Ret Epargn</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_MNT_RET_EPARGN</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="RET_ERC_CA">
+    <LabelFr>Ret Erc Ca</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_BAS_RET_ERC_CA,CGA_MNT_RET_ERC_CA</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="RET_ERS_CA">
+    <LabelFr>Ret Ers Ca</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_BAS_RET_ERS_CA,CGA_MNT_RET_ERS_CA</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="RET_FRAIS_">
+    <LabelFr>Ret Frais </LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_MNT_RET_FRAIS_</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="RET_FRS_DE">
+    <LabelFr>Ret Frs De</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_MNT_RET_FRS_DE</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="RET_LOYER">
+    <LabelFr>Ret Loyer</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_MNT_RET_LOYER</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="RET_PECUL">
+    <LabelFr>Ret Pecul</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_MNT_RET_PECUL</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="RET_PECULE">
+    <LabelFr>Ret Pecule</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_BAS_RET_PECULE,CGA_MNT_RET_PECULE</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="RET_PEE">
+    <LabelFr>Ret Pee</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_MNT_RET_PEE</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="RET_PPE_CP">
+    <LabelFr>Ret Ppe Cp</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_BAS_RET_PPE_CP,CGA_MNT_RET_PPE_CP,CGA_RTE_RET_PPE_CP</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="RET_RCM_MO">
+    <LabelFr>Ret Rcm Mo</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_MNT_RET_RCM_MO</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="RET_SOL_AS">
+    <LabelFr>Ret Sol As</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_MNT_RET_SOL_AS</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="RET_TICKET_RESTO_1">
+    <LabelFr>Ret Ticket Resto 1</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_BAS_RET_TICKET_RESTO_1,CGA_MNT_RET_TICKET_RESTO_1,CGA_RTE_RET_TICKET_RESTO_1</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="RET_TICKET_RESTO_2">
+    <LabelFr>Ret Ticket Resto 2</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_BAS_RET_TICKET_RESTO_2,CGA_MNT_RET_TICKET_RESTO_2,CGA_RTE_RET_TICKET_RESTO_2</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="RET_TICKET_RESTO_3">
+    <LabelFr>Ret Ticket Resto 3</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_BAS_RET_TICKET_RESTO_3,CGA_MNT_RET_TICKET_RESTO_3,CGA_RTE_RET_TICKET_RESTO_3</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="RET_TRA_EO">
+    <LabelFr>Ret Tra Eo</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_MNT_RET_TRA_EO</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="RET_TRAVAU">
+    <LabelFr>Ret Travau</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_BAS_RET_TRAVAU,CGA_MNT_RET_TRAVAU</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="SALAIRE">
+    <LabelFr>Salaire</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_TOT_SALAIRE</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="SAL_DU_MOI">
+    <LabelFr>Salaire de base mensuel</LabelFr>
+    <Classification>GAIN_IMP</Classification>
+    <Template>base_rate</Template>
+    <Section>GAIN_IMP</Section>
+    <DisplayOrder>10</DisplayOrder>
+    <PrintOnPayslip>true</PrintOnPayslip>
+    <LegacyCodes>CGA_BAS_SAL_DU_MOI,CGA_MNT_SAL_DU_MOI,CGA_RTE_SAL_DU_MOI</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="SAT_OVERTI">
+    <LabelFr>Sat Overti</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_MNT_SAT_OVERTI,CGA_NBR_SAT_OVERTI,CGA_RTE_SAT_OVERTI</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="SUN_OVERTI">
+    <LabelFr>Sun Overti</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_MNT_SUN_OVERTI,CGA_NBR_SUN_OVERTI,CGA_RTE_SUN_OVERTI</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="TAU_HS">
+    <LabelFr>Tau Hs</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_TOT_BAS_TAU_HS</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="TC">
+    <LabelFr>Tc</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>IRPP</Section>
+    <DisplayOrder>300</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_TOT_BAS_TC</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="TCS">
+    <LabelFr>TCS</LabelFr>
+    <Classification>COT_SAL</Classification>
+    <Template>base_rate</Template>
+    <Section>COT_SAL</Section>
+    <DisplayOrder>320</DisplayOrder>
+    <PrintOnPayslip>true</PrintOnPayslip>
+    <LegacyCodes>CGA_BAS_TCS,CGA_MNT_TCS</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="TEST_IMPORT_001">
+    <LabelFr>Test Import</LabelFr>
+    <Classification>GAIN_IMP</Classification>
+    <Template>amount</Template>
+    <Section>GAIN_IMP</Section>
+    <DisplayOrder>5</DisplayOrder>
+    <PrintOnPayslip>true</PrintOnPayslip>
+  </Rubrique>
+  <Rubrique code="TEST_ITEM_001">
+    <LabelFr>Test Item</LabelFr>
+    <Classification>GAIN_IMP</Classification>
+    <Template>amount</Template>
+    <Section>GAIN_IMP</Section>
+    <DisplayOrder>10</DisplayOrder>
+    <PrintOnPayslip>true</PrintOnPayslip>
+    <LegacyCodes />
+  </Rubrique>
+  <Rubrique code="TEST_ITEM_002">
+    <LabelFr>Test 2 Updated</LabelFr>
+    <Classification>GAIN_IMP</Classification>
+    <Template>amount</Template>
+    <Section>GAIN_IMP</Section>
+    <DisplayOrder>2</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+  </Rubrique>
+  <Rubrique code="TFSN">
+    <LabelFr>Tfsn</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_MNT_TFSN</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="TRAV_ELE_O">
+    <LabelFr>Trav Ele O</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_MNT_TRAV_ELE_O</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="TRAVO_EL_O">
+    <LabelFr>Travo El O</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_BAS_TRAVO_EL_O</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="VEH_T_IMPO">
+    <LabelFr>Veh T Impo</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>INFO</Section>
+    <DisplayOrder>999</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_MNT_VEH_T_IMPO</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="VEH_T_NIMP">
+    <LabelFr>Indemnité véhicule (non imposable)</LabelFr>
+    <Classification>GAIN_NIMP</Classification>
+    <Template>base_rate</Template>
+    <Section>GAIN_NIMP</Section>
+    <DisplayOrder>80</DisplayOrder>
+    <PrintOnPayslip>true</PrintOnPayslip>
+    <LegacyCodes>CGA_MNT_VEH_T_NIMP</LegacyCodes>
+  </Rubrique>
+  <Rubrique code="W_ELEC_EAU">
+    <LabelFr>W Elec Eau</LabelFr>
+    <Classification>INFO</Classification>
+    <Template>base_rate</Template>
+    <Section>RET</Section>
+    <DisplayOrder>500</DisplayOrder>
+    <PrintOnPayslip>false</PrintOnPayslip>
+    <LegacyCodes>CGA_BAS_W_ELEC_EAU,CGA_MNT_W_ELEC_EAU,CGA_RTE_W_ELEC_EAU</LegacyCodes>
+  </Rubrique>
+</Rubriques>

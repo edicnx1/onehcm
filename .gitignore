@@ -1,0 +1,23 @@
+.myowner
+*.postman_collection.json
+
+# Local Configuration
+appsettings.Local.json
+.env
+
+# Build outputs
+bin/
+obj/
+
+# IDE files
+.vs/
+.vscode/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Temporary files
+scratch/
+*.log
+output.txt

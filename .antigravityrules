@@ -1,0 +1,43 @@
+# Règles de Développement - CNXOne HCM PAIE
+
+## Backend (.NET 8)
+- **C# 10+** et **Clean Architecture stricte**.
+- **Minimal APIs** uniquement (pas de Controllers).
+- Utilisation systématique de l'**Injection de Dépendances**.
+- **Mode "Feature-Folders"** : Le code doit être organisé par fonctionnalité (ex: `Features/Audit/`, `Features/Employee/`) regroupant Endpoints, Modèles et Services liés.
+- **ORM** : Le projet utilise `Dapper` et `Npgsql` (Pas d'Entity Framework Core). Les requêtes SQL doivent être traitées avec Dapper.
+- **Versionnage** : Respect strict de la norme **MAJOR-MINOR-PATCH** (ex: 1.0.0). La version doit être incrémentée à chaque livraison significative.
+
+## Format d'API Obligatoire
+Toute route API **DOIT** retourner ce format JSON uniforme :
+```json
+{
+  "data": <object | null>,
+  "pagination": <object | null>,
+  "error": <object | null>
+}
+```
+
+## Gestion des Erreurs
+Les erreurs de validation doivent renvoyer un code HTTP `422 Unprocessable Entity` avec le format suivant dans la propriété `error` ou directement si adapté (à vérifier selon les middlewares existants) :
+```json
+{
+  "errors": [
+    {
+      "field": "string",
+      "code": "string",
+      "message": "string"
+    }
+  ]
+}
+```
+
+## Frontend (Next.js 15)
+- **Next.js 15 App Router**.
+- **TypeScript strict**.
+- Séparation nette entre les **Server Components** et les **Client Components**.
+- Pas d'utilisation de TailwindCSS sans validation explicite.
+
+## Tests (Obligatoire)
+- **Tests Unitaires** : Chaque nouvelle fonctionnalité, service ou utilitaire doit être couvert par des tests unitaires.
+- **Tests d'Intégration** : Chaque endpoint API et flux critique doit être couvert par des tests d'intégration validant le comportement global avec la base de données (Dapper/Npgsql).

@@ -1,0 +1,108 @@
+trigger:
+  branches:
+    include:
+      - feature/*
+      - fix/*
+      - hotfix/*
+      - develop
+      - staging
+      - main
+
+resources:
+  repositories:
+    - repository: self
+      type: git
+      name: AppSeeg/cnxone-frontend
+
+variables:
+  azureSubscription: 'CNXOne-Azure-Connection'
+  dockerRegistryServiceConnection: 'CNXOne-ACR-Connection'
+  containerRegistry: 'cnxoneacr.azurecr.io'
+  containerRepository: 'cnxone-paie-frontend'
+  sqlPassword: $(SQL_PASSWORD) # Should come from Azure Key Vault
+  dockerfilePath: '$(Build.SourcesDirectory)/Dockerfile'
+  tag: '$(Build.BuildId)'
+  resourceGroup: 'cnxone-rg'
+  # Variables d'environnement
+  isFeatureBranch: $[contains(variables['Build.SourceBranch'], 'refs/heads/feature/')]
+  isFixBranch: $[contains(variables['Build.SourceBranch'], 'refs/heads/fix/')]
+  isHotfixBranch: $[contains(variables['Build.SourceBranch'], 'refs/heads/hotfix/')]
+  isDevelop: $[eq(variables['Build.SourceBranch'], 'refs/heads/develop')]
+  isStaging: $[eq(variables['Build.SourceBranch'], 'refs/heads/staging')]
+  isMain: $[eq(variables['Build.SourceBranch'], 'refs/heads/main')]
+
+stages:
+  - stage: Build
+    displayName: Build and push
+    jobs:
+      - job: Build
+        displayName: Build
+        pool:
+          vmImage: 'ubuntu-latest'
+        steps:
+          - task: NodeTool@0
+            inputs:
+              versionSpec: '18.x'
+
+          - script: npm ci
+            displayName: 'Install dependencies'
+
+          - script: npm run build
+            displayName: 'Build project'
+
+          - bash: |
+              if [ "$(isMain)" = "True" ]; then
+                echo "##vso[task.setvariable variable=dockerTags]$(tag),latest"
+                echo "Tags: $(tag),latest"
+              else
+                echo "##vso[task.setvariable variable=dockerTags]$(tag)"
+                echo "Tags: $(tag)"
+              fi
+            displayName: 'Set Docker Tags'
+
+          - task: Docker@2
+            displayName: Build and Push Container
+            inputs:
+              command: buildAndPush
+              repository: $(containerRepository)
+              dockerfile: $(dockerfilePath)
+              containerRegistry: $(dockerRegistryServiceConnection)
+              tags: $(dockerTags)
+
+  - stage: Deploy
+    displayName: Deploy
+    dependsOn: Build
+    condition: and(succeeded(), or(eq(variables.isDevelop, true), eq(variables.isStaging, true), eq(variables.isMain, true)))
+    jobs:
+      - deployment: Deploy
+        environment:
+          ${{ if eq(variables['Build.SourceBranch'], 'refs/heads/main') }}:
+            name: production
+          ${{ elseif eq(variables['Build.SourceBranch'], 'refs/heads/staging') }}:
+            name: staging
+          ${{ else }}:
+            name: development
+        pool:
+          vmImage: 'ubuntu-latest'
+        strategy:
+          runOnce:
+            deploy:
+              steps:
+                - task: AzureCLI@2
+                  displayName: 'Deploy Bicep'
+                  env:
+                    SQL_PASSWORD: $(sqlPassword)
+                  inputs:
+                    azureSubscription: $(azureSubscription)
+                    scriptType: 'bash'
+                    scriptLocation: 'inlineScript'
+                    inlineScript: |
+                      az bicep install
+                      az deployment group create \
+                        --resource-group $(resourceGroup) \
+                        --template-file infra/main.bicep \
+                        --parameters \
+                          containerImageTag=$(tag) \
+                          containerRegistry='$(containerRegistry)' \
+                          containerRepository='$(containerRepository)' \
+                          sqlPassword="$SQL_PASSWORD"

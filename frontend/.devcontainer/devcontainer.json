@@ -1,0 +1,28 @@
+{
+  "name": "cnxone frontend app",
+  "dockerComposeFile": "../docker-compose.yml",
+  "service": "app",
+  "workspaceFolder": "/app",
+  "features": {
+    "ghcr.io/devcontainers/features/docker-outside-of-docker:1": {}
+  },
+  "postCreateCommand": "pnpm install && git config --global credential.https://dev.azure.com.useHttpPath true",
+  "remoteUser": "node",
+  "mounts": [
+    "source=/var/run/docker.sock,target=/var/run/docker.sock,type=bind"
+  ],
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "dbaeumer.vscode-eslint",
+        "esbenp.prettier-vscode",
+        "bradlc.vscode-tailwindcss",
+        "ms-azuretools.vscode-docker",
+        "liuguibin.deepseek-cline-admin-extension"
+      ]
+    }
+  },
+  
+  "overrideCommand": false,
+  "shutdownAction": "stopCompose"
+}

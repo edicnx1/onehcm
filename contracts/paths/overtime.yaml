@@ -1,0 +1,113 @@
+overtime:
+  post:
+    tags: [overtime]
+    summary: Créer une déclaration d'heures supplémentaires
+    security: [{ bearerAuth: [] }]
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: '../openapi.yaml#/components/schemas/OvertimeCreate'
+    responses:
+      201: { description: Déclaration créée }
+      403: { $ref: '../openapi.yaml#/components/responses/Forbidden' }
+      422: { $ref: '../openapi.yaml#/components/responses/BadRequest' }
+
+  /types:
+    get:
+      tags: [overtime]
+      summary: Lister les types d'heures supplémentaires (Rate Codes)
+      security: [{ bearerAuth: [] }]
+      responses:
+        200:
+          description: Liste des types disponibles
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '../openapi.yaml#/components/schemas/OvertimeType' }
+
+  get:
+    tags: [overtime]
+    summary: Lister les déclarations HS
+    security: [{ bearerAuth: [] }]
+    parameters:
+      - name: status
+        in: query
+        schema: { type: string }
+      - name: agent_id
+        in: query
+        schema: { type: string }
+    responses:
+      200:
+        description: Liste des déclarations
+        content:
+          application/json:
+            schema:
+              type: array
+              items: { $ref: '../openapi.yaml#/components/schemas/OvertimeSummary' }
+
+overtime_detail:
+  get:
+    tags: [overtime]
+    summary: Détail d'une déclaration HS
+    security: [{ bearerAuth: [] }]
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema: { type: string }
+    responses:
+      200:
+        content:
+          application/json:
+            schema: { $ref: '../openapi.yaml#/components/schemas/OvertimeDetail' }
+
+overtime_confirm:
+  patch:
+    tags: [overtime]
+    summary: Employé confirme ses heures (Cas 1, 2 ou 3)
+    security: [{ bearerAuth: [] }]
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema: { type: string }
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [cas]
+            properties:
+              cas: { type: integer, enum: [1, 2, 3] }
+              heures_confirmees: { type: number, nullable: true }
+              commentaire: { type: string }
+    responses:
+      200: { description: Statut mis à jour }
+      409: { description: Transition d'état invalide }
+
+overtime_comment:
+  patch:
+    tags: [overtime]
+    summary: Chef ajoute un commentaire sur la déclaration
+    security: [{ bearerAuth: [] }]
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema: { type: string }
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [commentaire]
+            properties:
+              commentaire: { type: string }
+    responses:
+      200: { description: Commentaire ajouté }
+

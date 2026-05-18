@@ -1,0 +1,63 @@
+services:
+  # --- BACKEND (SEEG API) ---
+  - type: web
+    name: seeg-backend
+    runtime: docker
+    autoDeploy: false
+    dockerContext: .
+    dockerfilePath: backend/Seeg.Api/Dockerfile
+    plan: starter
+    healthCheckPath: /health
+    envVars:
+      - key: ConnectionStrings__Pg_RW
+        fromDatabase:
+          name: seeg-db
+          property: connectionString
+      - key: ConnectionStrings__Pg_RO
+        fromDatabase:
+          name: seeg-db
+          property: connectionString
+      - key: Minio__Endpoint
+        value: seeg-minio:9001
+      - key: Minio__UseSsl
+        value: "false"
+      - key: Minio__AccessKey
+        value: admin
+      - key: Minio__SecretKey
+        value: admin@seeg2026
+      - key: Minio__Bucket
+        value: seeg-payslips
+      - key: Jwt__Issuer
+        value: https://seeg-backend.onrender.com
+      - key: Jwt__Audience
+        value: seeg-frontend
+      - key: Smtp__Host
+        value: smtp.gmail.com
+      - key: Smtp__Port
+        value: "465"
+      - key: Smtp__Username
+        value: support@cnx4-0.com
+      - key: Smtp__Password
+        value: qxkwixcbrfyppwuz
+      - key: Smtp__From
+        value: noreply@onehcmpaie.com
+
+  # --- STOCKAGE (MinIO) ---
+  - type: web
+    name: seeg-minio
+    runtime: docker
+    autoDeploy: true
+    dockerContext: .
+    dockerfilePath: Minio.Dockerfile
+    plan: starter
+    disk:
+      name: minio-data
+      mountPath: /data
+      sizeGB: 1
+    envVars:
+      - key: PORT
+        value: "9000"
+      - key: MINIO_ROOT_USER
+        value: admin
+      - key: MINIO_ROOT_PASSWORD
+        value: admin@seeg2026

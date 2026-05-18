@@ -1,0 +1,36 @@
+employees:
+  get:
+    tags: [employees]
+    summary: List / search employees
+    parameters:
+      - { in: query, name: q,            schema: { type: string }, description: "Free-text on name/matricule" }
+      - { in: query, name: direction,    schema: { type: string } }
+      - { in: query, name: work_unit,    schema: { type: string } }
+      - { in: query, name: contract_type,schema: { type: string } }
+      - { in: query, name: page,         schema: { type: integer, default: 1, minimum: 1 } }
+      - { in: query, name: page_size,    schema: { type: integer, default: 50, maximum: 200 } }
+    responses:
+      '200':
+        description: OK
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '../openapi.yaml#/components/schemas/PageMeta'
+                - type: object
+                  properties:
+                    items:
+                      type: array
+                      items: { $ref: '../openapi.yaml#/components/schemas/EmployeeSummary' }
+
+employee_detail:
+  get:
+    tags: [employees]
+    summary: Get one employee (person + active assignment + bank)
+    responses:
+      '200':
+        description: OK
+        content:
+          application/json:
+            schema: { $ref: '../openapi.yaml#/components/schemas/EmployeeDetail' }
+      '404': { $ref: '../openapi.yaml#/components/responses/NotFound' }

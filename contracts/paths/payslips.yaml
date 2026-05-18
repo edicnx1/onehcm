@@ -1,0 +1,66 @@
+employee_payslips:
+  get:
+    tags: [payslips]
+    summary: List payslips of one employee
+    parameters:
+      - { in: query, name: from, schema: { type: string, format: date } }
+      - { in: query, name: to,   schema: { type: string, format: date } }
+      - { in: query, name: page, schema: { type: integer, default: 1 } }
+      - { in: query, name: page_size, schema: { type: integer, default: 50 } }
+    responses:
+      '200':
+        description: OK
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '../openapi.yaml#/components/schemas/PageMeta'
+                - type: object
+                  properties:
+                    items:
+                      type: array
+                      items: { $ref: '../openapi.yaml#/components/schemas/PayslipSummary' }
+
+payslip_detail:
+  get:
+    tags: [payslips]
+    summary: Get one payslip with lines grouped by section
+    responses:
+      '200':
+        description: OK
+        content:
+          application/json:
+            schema: { $ref: '../openapi.yaml#/components/schemas/PayslipDetail' }
+      '404': { $ref: '../openapi.yaml#/components/responses/NotFound' }
+
+payslip_document:
+  get:
+    tags: [documents]
+    summary: Get the latest PDF document for a payslip (presigned download URL)
+    responses:
+      '200':
+        description: OK
+        content:
+          application/json:
+            schema: { $ref: '../openapi.yaml#/components/schemas/PayslipDocument' }
+      '404': { $ref: '../openapi.yaml#/components/responses/NotFound' }
+  post:
+    tags: [documents]
+    summary: Upload a new PDF document version for a payslip (HR-only)
+    requestBody:
+      required: true
+      content:
+        multipart/form-data:
+          schema:
+            type: object
+            required: [file]
+            properties:
+              file: { type: string, format: binary }
+              kind: { type: string, enum: [payslip, reissue, draft, attestation, other], default: payslip }
+              tags: { type: object, additionalProperties: { type: string } }
+    responses:
+      '201':
+        description: Created
+        content:
+          application/json:
+            schema: { $ref: '../openapi.yaml#/components/schemas/PayslipDocument' }

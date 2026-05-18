@@ -1,0 +1,4161 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "CNXOne Paie — SEEG API",
+    "description": "API REST du système de gestion de la paie SEEG. Toutes les routes nécessitent un Bearer JWT sauf les routes publiques d'authentification. Les accès sont contrôlés par rôle (RBAC) : Admin SIRH, Gestionnaire Paie, Gestionnaire RH, Chef de Secteur, DFC, DSI, Employé.",
+    "contact": {
+      "name": "SEEG - Direction des Systèmes d'Information",
+      "email": "dsi@seeg.ga"
+    },
+    "version": "v1"
+  },
+  "paths": {
+    "/v1/company": {
+      "get": {
+        "tags": [
+          "Admin SIRH | Configuration Entreprise"
+        ],
+        "summary": "Lire le profil actif",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Admin SIRH | Configuration Entreprise"
+        ],
+        "summary": "Créer le profil entreprise",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateCompanyProfileRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/company/{id}": {
+      "put": {
+        "tags": [
+          "Admin SIRH | Configuration Entreprise"
+        ],
+        "summary": "Modifier le profil",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateCompanyProfileRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/company/{id}/archive": {
+      "patch": {
+        "tags": [
+          "Admin SIRH | Configuration Entreprise"
+        ],
+        "summary": "Archiver le profil",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/legal-docs": {
+      "get": {
+        "tags": [
+          "Admin SIRH | Documents de Référence"
+        ],
+        "summary": "Lister les documents légaux",
+        "description": "Récupère l'historique et la liste des documents légaux importés dans le système.",
+        "parameters": [
+          {
+            "name": "status",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Admin SIRH | Documents de Référence"
+        ],
+        "summary": "Importer un document légal",
+        "description": "Importe un fichier PDF contenant une nouvelle note de service, une grille ou un décret. Réservé à l'Admin SIRH.",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "required": [
+                  "file",
+                  "titre"
+                ],
+                "type": "object",
+                "properties": {
+                  "file": {
+                    "type": "string",
+                    "format": "binary"
+                  },
+                  "titre": {
+                    "type": "string"
+                  },
+                  "referenceCode": {
+                    "type": "string"
+                  }
+                }
+              },
+              "encoding": {
+                "file": {
+                  "style": "form"
+                },
+                "titre": {
+                  "style": "form"
+                },
+                "referenceCode": {
+                  "style": "form"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/legal-docs/{id}/file": {
+      "get": {
+        "tags": [
+          "Admin SIRH | Documents de Référence"
+        ],
+        "summary": "Consulter un document légal (PDF)",
+        "description": "Fournit un lien de téléchargement temporaire pour visionner le document légal.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/employees": {
+      "get": {
+        "tags": [
+          "Admin SIRH | Gestion des Employés"
+        ],
+        "summary": "Lister les employés",
+        "description": "Retourne la liste paginée des agents avec filtres avancés (nom, direction, unité).",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "direction",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "work_unit",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "contract_type",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 1
+            }
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 50
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Admin SIRH | Gestion des Employés"
+        ],
+        "summary": "Créer un employé (6 onglets)",
+        "description": "Procédure complète d'onboarding : Identité, Contrat, Affectation, Banque et Accès Système.",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateUserRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/employees/{id}": {
+      "get": {
+        "tags": [
+          "Admin SIRH | Gestion des Employés"
+        ],
+        "summary": "Détail d'un employé",
+        "description": "Récupère le dossier complet de l'agent.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Admin SIRH | Gestion des Employés"
+        ],
+        "summary": "Modifier un employé",
+        "description": "Met à jour les informations de base et d'accès de l'agent.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateUserRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/employees/{id}/status": {
+      "patch": {
+        "tags": [
+          "Admin SIRH | Gestion des Employés"
+        ],
+        "summary": "Changer le statut",
+        "description": "Active, suspend ou désactive un agent.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "string"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/employees/{id}/fiche-signaletique/pdf": {
+      "get": {
+        "tags": [
+          "Admin SIRH | Gestion des Employés"
+        ],
+        "summary": "Télécharger la fiche signalétique (PDF)",
+        "description": "Génère la fiche agent au format PDF officiel SEEG.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/employees/{id}/assignment": {
+      "post": {
+        "tags": [
+          "Admin SIRH | Gestion des Employés"
+        ],
+        "summary": "Nouvelle affectation",
+        "description": "Gère les mutations et changements de poste.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateAssignmentRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/legal-params/salary-grid": {
+      "get": {
+        "tags": [
+          "Admin SIRH | Grille Salariale"
+        ],
+        "summary": "Lister la grille salariale",
+        "parameters": [
+          {
+            "name": "cspCode",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "active",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Admin SIRH | Grille Salariale"
+        ],
+        "summary": "Ajouter un échelon à la grille",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateSalaryGridEntryRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/legal-params/salary-grid/{id}": {
+      "put": {
+        "tags": [
+          "Admin SIRH | Grille Salariale"
+        ],
+        "summary": "Modifier un salaire de base",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateSalaryGridEntryRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/legal-params/contributions": {
+      "get": {
+        "tags": [
+          "Admin SIRH | Paramètres Légaux"
+        ],
+        "summary": "Lister les taux de cotisation",
+        "description": "Récupère la liste des cotisations sociales et patronales configurées.",
+        "parameters": [
+          {
+            "name": "party",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "active",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Admin SIRH | Paramètres Légaux"
+        ],
+        "summary": "Créer un taux de cotisation",
+        "description": "Ajoute une nouvelle règle ou un nouveau taux de cotisation sociale.",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateContributionRateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/legal-params/contributions/{id}": {
+      "get": {
+        "tags": [
+          "Admin SIRH | Paramètres Légaux"
+        ],
+        "summary": "Détail d'un taux de cotisation",
+        "description": "Affiche les détails d'un taux de cotisation.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": { }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Admin SIRH | Paramètres Légaux"
+        ],
+        "summary": "Modifier un taux de cotisation",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateContributionRateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Admin SIRH | Paramètres Légaux"
+        ],
+        "summary": "Supprimer un taux de cotisation",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/legal-params/irpp-brackets": {
+      "get": {
+        "tags": [
+          "Admin SIRH | Paramètres Légaux"
+        ],
+        "summary": "Lister les tranches IRPP",
+        "description": "Récupère le barème des tranches d'imposition IRPP.",
+        "parameters": [
+          {
+            "name": "active",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Admin SIRH | Paramètres Légaux"
+        ],
+        "summary": "Créer une tranche IRPP",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateIrppBracketRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/legal-params/irpp-brackets/{id}": {
+      "put": {
+        "tags": [
+          "Admin SIRH | Paramètres Légaux"
+        ],
+        "summary": "Modifier une tranche IRPP",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateIrppBracketRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Admin SIRH | Paramètres Légaux"
+        ],
+        "summary": "Supprimer une tranche IRPP",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/employees/{empId}/leave-balances/adjust": {
+      "post": {
+        "tags": [
+          "Admin SIRH | Paramètres Légaux"
+        ],
+        "summary": "Ajuster un solde de congés",
+        "description": "Permet à un administrateur de modifier manuellement le solde de congés (ex: report d'ancienneté, correction d'erreur).",
+        "parameters": [
+          {
+            "name": "empId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AdjustLeaveBalanceRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/payroll-items": {
+      "get": {
+        "tags": [
+          "Admin SIRH | Rubriques de Paie"
+        ],
+        "summary": "Lister les rubriques de paie",
+        "description": "Récupère la liste des rubriques (gains, retenues, charges) filtrable par statut et classification.",
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 1
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 50
+            }
+          },
+          {
+            "name": "search",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "classification",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "isActive",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Admin SIRH | Rubriques de Paie"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreatePayrollItemRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/payroll-items/{code}": {
+      "get": {
+        "tags": [
+          "Admin SIRH | Rubriques de Paie"
+        ],
+        "summary": "Détail d'une rubrique",
+        "description": "Consulte la configuration complète d'une rubrique de paie spécifique via son code.",
+        "parameters": [
+          {
+            "name": "code",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Admin SIRH | Rubriques de Paie"
+        ],
+        "parameters": [
+          {
+            "name": "code",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdatePayrollItemRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Admin SIRH | Rubriques de Paie"
+        ],
+        "parameters": [
+          {
+            "name": "code",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/payroll-items/{code}/status": {
+      "patch": {
+        "tags": [
+          "Admin SIRH | Rubriques de Paie"
+        ],
+        "summary": "Basculer le statut Actif/Inactif",
+        "description": "Désactive ou réactive une rubrique. Une rubrique inactive est ignorée par le moteur de calcul.",
+        "parameters": [
+          {
+            "name": "code",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "boolean"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/payroll-items/export": {
+      "get": {
+        "tags": [
+          "Admin SIRH | Rubriques de Paie"
+        ],
+        "summary": "Exporter les rubriques (XML)",
+        "description": "Génère un fichier d'export au format XML contenant l'intégralité du référentiel des rubriques.",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/payroll-items/import": {
+      "post": {
+        "tags": [
+          "Admin SIRH | Rubriques de Paie"
+        ],
+        "summary": "Importer des rubriques (XML)",
+        "description": "Importe en masse un lot de rubriques depuis un fichier XML. Valide le schéma et met à jour le référentiel.",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "required": [
+                  "file"
+                ],
+                "type": "object",
+                "properties": {
+                  "file": {
+                    "type": "string",
+                    "format": "binary"
+                  }
+                }
+              },
+              "encoding": {
+                "file": {
+                  "style": "form"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/referentiels/categories": {
+      "get": {
+        "tags": [
+          "Admin SIRH | Référentiels"
+        ],
+        "summary": "Catégories conventionnelles",
+        "description": "Récupère la liste des catégories triées par libellé (Cache 5 min).",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/referentiels/agences": {
+      "get": {
+        "tags": [
+          "Admin SIRH | Référentiels"
+        ],
+        "summary": "Unités de travail / Agences",
+        "description": "Récupère la liste des agences triées par nom (Cache 5 min).",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/referentiels/roles": {
+      "get": {
+        "tags": [
+          "Admin SIRH | Référentiels"
+        ],
+        "summary": "Rôles et habilitations",
+        "description": "Liste les rôles système triés par libellé (Cache 5 min).",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/referentiels/leave-types": {
+      "get": {
+        "tags": [
+          "Admin SIRH | Référentiels"
+        ],
+        "summary": "Types d'absences",
+        "description": "Liste les codes et libellés des types d'absences (Triés).",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/referentiels/holidays/{year}": {
+      "get": {
+        "tags": [
+          "Admin SIRH | Référentiels"
+        ],
+        "summary": "Jours fériés",
+        "description": "Récupère la liste des jours fériés légaux au Gabon (Triés par date).",
+        "parameters": [
+          {
+            "name": "year",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/rh/overtime/pending": {
+      "get": {
+        "tags": [
+          "Admin SIRH | Supervision RH"
+        ],
+        "summary": "HS en attente de validation",
+        "description": "Récupère la liste des heures supplémentaires transmises par les employés et prêtes pour la validation RH.",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/rh/overtime/{id}/validate": {
+      "patch": {
+        "tags": [
+          "Admin SIRH | Supervision RH"
+        ],
+        "summary": "Valider des HS (RH)",
+        "description": "Valide une déclaration d'heures supplémentaires. Cette action génère automatiquement le RIA (Relevé d'Intervention Individuel).",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/rh/overtime/{id}/reject": {
+      "patch": {
+        "tags": [
+          "Admin SIRH | Supervision RH"
+        ],
+        "summary": "Rejeter des HS (RH)",
+        "description": "Rejette une déclaration d'heures supplémentaires avec un motif. Le workflow repart à l'état initial.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RhRejectRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/rh/leaves/pending": {
+      "get": {
+        "tags": [
+          "Admin SIRH | Supervision RH"
+        ],
+        "summary": "Demandes de congés en attente",
+        "description": "Récupère la liste des demandes de congés soumises par les employés en attente de validation RH.",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/rh/leaves/{id}/validate": {
+      "patch": {
+        "tags": [
+          "Admin SIRH | Supervision RH"
+        ],
+        "summary": "Approuver un congé (RH)",
+        "description": "Approuve une demande de congé. Cette action génère l'AE (Autorisation d'Eloignement).",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/dashboard/admin/kpis": {
+      "get": {
+        "tags": [
+          "Admin SIRH | Tableaux de Bord"
+        ],
+        "summary": "Consulter les KPIs",
+        "description": "Récupère les indicateurs de performance du SIRH.",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/dashboard/admin/alerts": {
+      "get": {
+        "tags": [
+          "Admin SIRH | Tableaux de Bord"
+        ],
+        "summary": "Alertes système",
+        "description": "Récupère les alertes administratives et les erreurs d'intégration.",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/logs/activity": {
+      "get": {
+        "tags": [
+          "Admin SIRH | Tableaux de Bord"
+        ],
+        "summary": "Lister les logs d'activité",
+        "description": "Consulte la piste d'audit (logs) de toutes les actions majeures effectuées dans le système.",
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 1
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 50
+            }
+          },
+          {
+            "name": "actor",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "module",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "dateFrom",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "dateTo",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/audit": {
+      "get": {
+        "tags": [
+          "Audit Logs"
+        ],
+        "summary": "Consulter les logs d'audit (Dictionnaire de données)",
+        "description": "\n### Comment ça marche ?\nLe système d'audit est **automatique**. Grâce au `AuditLoggingMiddleware`, toute requête de mutation (POST, PUT, PATCH, DELETE) réussie est interceptée et enregistrée.\n\n### Dictionnaire de données des logs :\n- **Id (Guid)** : Identifiant unique de l'entrée.\n- **Timestamp (DateTimeOffset)** : Date/heure UTC de l'événement.\n- **UserId (String)** : Acteur de la mutation (Email ou UUID du JWT).\n- **Action (String)** : Type de mutation (ex: POST, PUT, DELETE).\n- **EntityName (String)** : Nom de la ressource impactée (ex: employees).\n- **EntityId (String)** : Clé primaire de la ressource.\n- **OldValues / NewValues (JSON)** : États avant/après pour le tracking des diffs.\n- **IpAddress / UserAgent** : Métadonnées de connectivité.\n\n*Pour un usage manuel en code C#, injectez `IAuditService` et appelez `LogAsync(log)`.*\n",
+        "operationId": "GetAuditLogs",
+        "parameters": [
+          {
+            "name": "from",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "userId",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "action",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "entityName",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "entityId",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 1
+            }
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 50
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/AuditLog"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/auth/login-debug": {
+      "post": {
+        "tags": [
+          "Authentification"
+        ],
+        "summary": "Générer un token de test (Debug)",
+        "description": "Permet de générer un jeton JWT valide pour tester les routes dans Swagger. Indiquez le rôle souhaité (admin, paie, hr, etc.).",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DebugLoginRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/auth/login": {
+      "post": {
+        "tags": [
+          "Authentification"
+        ],
+        "summary": "Authentifier un utilisateur",
+        "description": "Connecte un utilisateur avec son matricule et mot de passe. Retourne le JWT et place un Refresh Token en cookie HttpOnly.",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/auth/refresh": {
+      "post": {
+        "tags": [
+          "Authentification"
+        ],
+        "summary": "Rafraîchir le token JWT",
+        "description": "Génère un nouveau token d'accès en utilisant le Refresh Token stocké dans le cookie HttpOnly.",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/auth/logout": {
+      "post": {
+        "tags": [
+          "Authentification"
+        ],
+        "summary": "Se déconnecter",
+        "description": "Invalide le refresh token en base et supprime le cookie.",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/auth/me": {
+      "get": {
+        "tags": [
+          "Authentification"
+        ],
+        "summary": "Profil utilisateur connecté",
+        "description": "Retourne les informations du profil de l'utilisateur actuellement connecté décodées du token.",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/auth/forgot-password": {
+      "post": {
+        "tags": [
+          "Authentification"
+        ],
+        "summary": "Demande de réinitialisation",
+        "description": "Génère un token de réinitialisation et l'envoie par email.",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ForgotPasswordRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/auth/reset-password": {
+      "post": {
+        "tags": [
+          "Authentification"
+        ],
+        "summary": "Réinitialiser le mot de passe",
+        "description": "Valide le token et met à jour le mot de passe de l'utilisateur.",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ResetPasswordRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/auth/reset-password/validate": {
+      "get": {
+        "tags": [
+          "Authentification"
+        ],
+        "summary": "Vérifier le token de réinitialisation",
+        "parameters": [
+          {
+            "name": "token",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/time/overtime": {
+      "post": {
+        "tags": [
+          "Chef de Secteur | Déclarations de Temps"
+        ],
+        "summary": "Déclarer des heures supplémentaires",
+        "description": "Initie le workflow des heures supplémentaires en déclarant des heures pour un employé.",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateOvertimeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "Gestionnaire Paie | Préparation & Calcul"
+        ],
+        "summary": "Lister les heures supplémentaires",
+        "description": "Récupère la liste des heures supplémentaires déclarées, filtrable par employé.",
+        "parameters": [
+          {
+            "name": "employee_id",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/time/overtime/{id}/decide-excess": {
+      "patch": {
+        "tags": [
+          "Chef de Secteur | Déclarations de Temps"
+        ],
+        "summary": "Valider un dépassement (Chef)",
+        "description": "Permet au chef de secteur de valider ou rejeter un dépassement d'heures déclaré par l'employé (Cas 3).",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DecideExcessRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/accounting/accounts": {
+      "get": {
+        "tags": [
+          "DFC | Comptabilité & Virements"
+        ],
+        "summary": "Lister les comptes comptables",
+        "description": "Récupère le plan comptable utilisé pour l'imputation de la paie.",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "DFC | Comptabilité & Virements"
+        ],
+        "summary": "Créer un compte comptable",
+        "description": "Ajoute un nouveau compte au plan comptable.",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateGlAccountRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/accounting/accounts/{id}": {
+      "put": {
+        "tags": [
+          "DFC | Comptabilité & Virements"
+        ],
+        "summary": "Modifier un compte",
+        "description": "Met à jour le libellé ou le type d'un compte existant.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateGlAccountRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/accounting/postings": {
+      "get": {
+        "tags": [
+          "DFC | Comptabilité & Virements"
+        ],
+        "summary": "Consulter les écritures",
+        "description": "Récupère les écritures comptables (OD de paie) générées par le système.",
+        "parameters": [
+          {
+            "name": "periodId",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "accountId",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/payments/batches": {
+      "get": {
+        "tags": [
+          "DFC | Comptabilité & Virements"
+        ],
+        "summary": "Lister les lots de virement",
+        "description": "Récupère l'historique des lots de virements bancaires (fichiers SINGA) générés.",
+        "parameters": [
+          {
+            "name": "periodId",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "DFC | Comptabilité & Virements"
+        ],
+        "summary": "Générer un lot de virement",
+        "description": "Crée un lot de virement pour une banque et une période donnée. Regroupe tous les bulletins validés.",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreatePaymentBatchRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/payments/batches/{id}/file": {
+      "get": {
+        "tags": [
+          "DFC | Comptabilité & Virements"
+        ],
+        "summary": "Télécharger le fichier SINGA",
+        "description": "Récupère le fichier de virement bancaire au format SINGA pour transmission à la banque.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/casi/requests": {
+      "get": {
+        "tags": [
+          "DFC | Prêts CASI"
+        ],
+        "summary": "Lister les demandes CASI (DFC)",
+        "description": "Récupère toutes les demandes CASI filtrables par employé. Utilisé par la Direction Financière.",
+        "parameters": [
+          {
+            "name": "employee_id",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/casi/loans/{id}/decide": {
+      "patch": {
+        "tags": [
+          "DFC | Prêts CASI"
+        ],
+        "summary": "Décider sur un prêt (DFC)",
+        "description": "Permet à la DFC d'approuver (VALIDE) ou rejeter (REFUSE) une demande de prêt CASI.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DecideCasiLoanRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/dsi/external-files": {
+      "get": {
+        "tags": [
+          "DSI | Intégration de Fichiers"
+        ],
+        "parameters": [
+          {
+            "name": "status",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "DSI | Intégration de Fichiers"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/dsi/external-files/{id}/transfer": {
+      "patch": {
+        "tags": [
+          "DSI | Intégration de Fichiers"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/dsi/external-files/{id}/archive": {
+      "patch": {
+        "tags": [
+          "DSI | Intégration de Fichiers"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/dsi/external-files/{id}/download": {
+      "get": {
+        "tags": [
+          "DSI | Intégration de Fichiers"
+        ],
+        "summary": "Télécharger un fichier externe",
+        "description": "Génère un lien de téléchargement temporaire (15 min) pour consulter le fichier brut.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/debug/seed": {
+      "post": {
+        "tags": [
+          "Debug"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/periods/{id}/payslips": {
+      "get": {
+        "tags": [
+          "Gestionnaire Paie | Editions & Etats"
+        ],
+        "summary": "Lister les bulletins d'une période",
+        "description": "Récupère tous les bulletins de paie générés pour une période donnée. Réservé aux gestionnaires RH et Paie.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "direction",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 1
+            }
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 100
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/payslips/{id}/document": {
+      "post": {
+        "tags": [
+          "Gestionnaire Paie | Editions & Etats"
+        ],
+        "summary": "Archiver un bulletin manuellement",
+        "description": "Permet de téléverser manuellement un fichier PDF pour un bulletin de paie. L'ancien document est marqué comme obsolète.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "Portail Agent | Mes Bulletins"
+        ],
+        "summary": "Récupérer un document archivé",
+        "description": "Récupère les métadonnées et un lien de téléchargement présigné pour le dernier bulletin archivé d'une fiche de paie.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/documents/search": {
+      "get": {
+        "tags": [
+          "Gestionnaire Paie | Editions & Etats"
+        ],
+        "summary": "Recherche plein texte dans les documents",
+        "description": "Effectue une recherche textuelle avancée (OCR) à travers tous les bulletins archivés. Supporte le filtrage par employé et période.",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "employee_id",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "period_id",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "kind",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 1
+            }
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 25
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/periods": {
+      "get": {
+        "tags": [
+          "Gestionnaire Paie | Préparation & Calcul"
+        ],
+        "summary": "Lister les périodes de paie",
+        "description": "Récupère les périodes (mois) de paie configurées, filtrables par année et statut.",
+        "parameters": [
+          {
+            "name": "status",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "year",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/calculations/preview": {
+      "post": {
+        "tags": [
+          "Gestionnaire Paie | Préparation & Calcul"
+        ],
+        "summary": "Tester une formule DSL",
+        "description": "Évalue une formule DSL en temps réel avec les variables d'entrée fournies. Retourne le résultat numérique ou une erreur de syntaxe.",
+        "operationId": "PreviewFormula",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PreviewRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/calculations/run": {
+      "post": {
+        "tags": [
+          "Gestionnaire Paie | Préparation & Calcul"
+        ],
+        "summary": "Lancer un calcul de paie",
+        "description": "Déclenche le calcul asynchrone des bulletins de paie pour une période donnée. Retourne immédiatement un identifiant de run (runId) pour le suivi de la progression.",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CalculateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/calculations/runs/{id}": {
+      "get": {
+        "tags": [
+          "Gestionnaire Paie | Préparation & Calcul"
+        ],
+        "summary": "Consulter l'état d'un run de calcul",
+        "description": "Permet de suivre la progression d'un calcul de paie via son identifiant (runId). Retourne le statut, le nombre d'employés traités et les éventuelles erreurs.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/absences": {
+      "get": {
+        "tags": [
+          "Gestionnaire Paie | Préparation & Calcul"
+        ],
+        "summary": "Lister toutes les absences",
+        "description": "Récupère la liste globale des absences filtrable par employé, type et statut. Utilisé par les gestionnaires RH.",
+        "parameters": [
+          {
+            "name": "employee_id",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "type",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Gestionnaire Paie | Préparation & Calcul"
+        ],
+        "summary": "Créer une absence (Approuvée)",
+        "description": "Insère directement une absence approuvée dans le système (ex: saisie manuelle par RH).",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateAbsenceRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/absences/{id}": {
+      "put": {
+        "tags": [
+          "Gestionnaire Paie | Préparation & Calcul"
+        ],
+        "summary": "Modifier une absence",
+        "description": "Met à jour les détails d'une absence existante.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateAbsenceRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Gestionnaire Paie | Préparation & Calcul"
+        ],
+        "summary": "Supprimer une absence",
+        "description": "Supprime définitivement une absence de la base de données.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/absences/{id}/validate": {
+      "patch": {
+        "tags": [
+          "Gestionnaire Paie | Préparation & Calcul"
+        ],
+        "summary": "Valider/Rejeter une demande",
+        "description": "Permet à un gestionnaire RH ou un manager de valider ou rejeter une demande de congé en attente.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ValidateLeaveRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/employees/{empId}/leave-balances": {
+      "get": {
+        "tags": [
+          "Gestionnaire Paie | Préparation & Calcul"
+        ],
+        "summary": "Consulter les soldes de congés",
+        "description": "Récupère les compteurs de congés (acquis, pris, solde) pour un employé donné.",
+        "parameters": [
+          {
+            "name": "empId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/time/overtime/{id}": {
+      "delete": {
+        "tags": [
+          "Gestionnaire Paie | Préparation & Calcul"
+        ],
+        "summary": "Supprimer une déclaration",
+        "description": "Supprime une ligne d'heures supplémentaires.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/work-hours": {
+      "get": {
+        "tags": [
+          "Gestionnaire Paie | Préparation & Calcul"
+        ],
+        "summary": "Consulter le temps de travail",
+        "description": "Récupère le détail des heures planifiées vs travaillées pour un employé.",
+        "parameters": [
+          {
+            "name": "employeeId",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "from",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Gestionnaire Paie | Préparation & Calcul"
+        ],
+        "summary": "Mettre à jour le temps de travail",
+        "description": "Enregistre ou met à jour les heures travaillées pour un employé à une date donnée.",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateWorkHoursRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/notifications": {
+      "get": {
+        "tags": [
+          "Notifications"
+        ],
+        "summary": "Consulter mes notifications (Alertes UI)",
+        "description": "\n### Usage C# (Développeur) - Système uniquement\nPour enregistrer une alerte dans le tableau de bord de l'utilisateur :\n```csharp\nawait _notificationService.CreateSystemNotificationAsync(userId, \"Titre\", \"Message\", NotificationType.Info);\n```\n\n### Usage C# (Développeur) - Canal Double (Email + Système)\nPour notifier l'utilisateur sur les deux canaux avec des contenus spécifiques :\n```csharp\nawait _notificationService.NotifyUserAsync(\n    userId, \n    \"Notif Système\", \n    \"Message court\", \n    sendEmail: true, \n    emailAddress: \"user@seeg.loc\",\n    emailSubject: \"Titre long pour l'Email\",\n    emailBody: \"<h1>Contenu riche</h1><p>Détails...</p>\",\n    attachments: piecesJointes\n);\n```\n",
+        "operationId": "GetMyNotifications",
+        "parameters": [
+          {
+            "name": "unreadOnly",
+            "in": "query",
+            "schema": {
+              "type": "boolean",
+              "default": false
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/AppNotification"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/notifications/{id}/read": {
+      "patch": {
+        "tags": [
+          "Notifications"
+        ],
+        "summary": "Marquer une notification comme lue",
+        "description": "Met à jour le statut de la notification et enregistre la date de lecture (ReadAt).",
+        "operationId": "MarkNotificationAsRead",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    },
+    "/v1/notifications/read-all": {
+      "post": {
+        "tags": [
+          "Notifications"
+        ],
+        "summary": "Marquer toutes mes notifications comme lues",
+        "description": "Passe toutes les notifications non lues de l'utilisateur connecté au statut 'lu'.",
+        "operationId": "MarkAllNotificationsAsRead",
+        "responses": {
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    },
+    "/v1/notifications/test-email": {
+      "post": {
+        "tags": [
+          "Notifications"
+        ],
+        "summary": "Envoyer un email de test",
+        "description": "\n### Usage C# (Développeur) - Email uniquement\nPour envoyer un email simple ou avec pièces jointes :\n```csharp\nvar attachments = new List<AttachmentRequest> { \n    new AttachmentRequest(\"bulletin.pdf\", fileBytes, \"application/pdf\") \n};\nawait _notificationService.SendEmailAsync(\"dest@email.com\", \"Sujet\", \"Corps HTML\", attachments);\n```\n",
+        "operationId": "SendTestEmail",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EmailTestRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/employees/{id}/payslips": {
+      "get": {
+        "tags": [
+          "Portail Agent | Mes Bulletins"
+        ],
+        "summary": "Lister mes bulletins",
+        "description": "Récupère l'historique des bulletins de paie d'un employé spécifique.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "from",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 1
+            }
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 50
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/payslips/{id}": {
+      "get": {
+        "tags": [
+          "Portail Agent | Mes Bulletins"
+        ],
+        "summary": "Détail d'un bulletin",
+        "description": "Récupère le détail complet d'un bulletin (en-tête et lignes de rubriques groupées par section).",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/payslips/{id}/pdf": {
+      "get": {
+        "tags": [
+          "Portail Agent | Mes Bulletins"
+        ],
+        "summary": "Télécharger mon bulletin (PDF)",
+        "description": "Télécharge le bulletin de paie au format PDF conforme au standard SEEG. Le fichier est généré à la volée s'il n'est pas déjà archivé.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/absences/{id}/pdf": {
+      "get": {
+        "tags": [
+          "Portail Agent | Mes Congés"
+        ],
+        "summary": "Télécharger l'Avis d'Évènement (AE)",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": { }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/me/leaves": {
+      "get": {
+        "tags": [
+          "Portail Agent | Mes Congés"
+        ],
+        "summary": "Mes absences",
+        "description": "Récupère l'historique des demandes d'absences de l'utilisateur connecté.",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Portail Agent | Mes Congés"
+        ],
+        "summary": "Demander un congé",
+        "description": "Soumet une nouvelle demande de congé. Vérifie automatiquement le solde disponible avant soumission.",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateLeaveRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/time/overtime/{id}/pdf": {
+      "get": {
+        "tags": [
+          "Portail Agent | Mes Heures Supp"
+        ],
+        "summary": "Télécharger le RIA (PDF)",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/me/overtime": {
+      "get": {
+        "tags": [
+          "Portail Agent | Mes Heures Supp"
+        ],
+        "summary": "Lister mes heures supplémentaires",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/me/overtime/{id}/confirm": {
+      "patch": {
+        "tags": [
+          "Portail Agent | Mes Heures Supp"
+        ],
+        "summary": "Confirmer ses heures (Employé)",
+        "description": "Permet à l'employé de confirmer, rectifier ou contester les heures déclarées.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ConfirmOvertimeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/me/profile": {
+      "get": {
+        "tags": [
+          "Portail Agent | Mon Dossier"
+        ],
+        "operationId": "GetMyProfile",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "Portail Agent | Mon Dossier"
+        ],
+        "summary": "Mettre à jour mon profil (Employé)",
+        "description": "Permet à l'employé de modifier ses coordonnées personnelles.",
+        "operationId": "UpdateMyProfile",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateProfileRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/casi/my-loans": {
+      "get": {
+        "tags": [
+          "Portail Agent | Mon Dossier"
+        ],
+        "summary": "Mes demandes CASI",
+        "description": "Récupère la liste des demandes de prêts CASI soumises par l'utilisateur connecté.",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/casi/loans": {
+      "post": {
+        "tags": [
+          "Portail Agent | Mon Dossier"
+        ],
+        "summary": "Demander un prêt CASI",
+        "description": "Soumet une nouvelle demande de prêt CASI (nécessite un devis).",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateCasiLoanRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/version": {
+      "get": {
+        "tags": [
+          "Système"
+        ],
+        "summary": "Version de l'API",
+        "description": "Permet de vérifier si le dernier déploiement a bien été pris en compte.",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/health": {
+      "get": {
+        "tags": [
+          "Système"
+        ],
+        "summary": "Vérification de santé (Ping)",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AdjustLeaveBalanceRequest": {
+        "type": "object",
+        "properties": {
+          "leaveType": {
+            "type": "string",
+            "nullable": true
+          },
+          "adjustmentAmount": {
+            "type": "number",
+            "format": "double"
+          },
+          "note": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "ApiError": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "nullable": true
+          },
+          "message": {
+            "type": "string",
+            "nullable": true
+          },
+          "requestId": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "AppNotification": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "description": "Identifiant unique de la notification.",
+            "format": "int64"
+          },
+          "userId": {
+            "type": "string",
+            "description": "Identifiant de l'utilisateur destinataire (Email ou UUID).",
+            "nullable": true
+          },
+          "title": {
+            "type": "string",
+            "description": "Titre court de la notification.",
+            "nullable": true
+          },
+          "message": {
+            "type": "string",
+            "description": "Message détaillé (peut contenir du texte brut ou HTML simple).",
+            "nullable": true
+          },
+          "type": {
+            "$ref": "#/components/schemas/NotificationType"
+          },
+          "isRead": {
+            "type": "boolean",
+            "description": "Indique si la notification a été lue par l'utilisateur."
+          },
+          "createdAt": {
+            "type": "string",
+            "description": "Date de création (UTC).",
+            "format": "date-time"
+          },
+          "readAt": {
+            "type": "string",
+            "description": "Date de lecture (UTC), null si non lu.",
+            "format": "date-time",
+            "nullable": true
+          },
+          "linkUrl": {
+            "type": "string",
+            "description": "URL optionnelle vers laquelle rediriger l'utilisateur au clic.",
+            "nullable": true
+          },
+          "entityName": {
+            "type": "string",
+            "description": "Nom de l'entité liée (optionnel, ex: Employee).",
+            "nullable": true
+          },
+          "entityId": {
+            "type": "string",
+            "description": "Identifiant de l'entité liée (optionnel).",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "Représente une notification système destinée à l'interface utilisateur."
+      },
+      "AuditLog": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Identifiant unique de l'entrée d'audit (GUID).",
+            "format": "uuid"
+          },
+          "timestamp": {
+            "type": "string",
+            "description": "Date et heure exactes de la mutation en UTC.",
+            "format": "date-time"
+          },
+          "userId": {
+            "type": "string",
+            "description": "Identifiant de l'utilisateur ayant effectué l'action (extrait du JWT).",
+            "nullable": true
+          },
+          "action": {
+            "type": "string",
+            "description": "Type d'action effectuée (ex: Create, Update, Delete, Login).",
+            "nullable": true
+          },
+          "entityName": {
+            "type": "string",
+            "description": "Nom de l'entité ou de la table concernée (ex: Employee, PayrollConfig).",
+            "nullable": true
+          },
+          "entityId": {
+            "type": "string",
+            "description": "Identifiant de l'enregistrement modifié.",
+            "nullable": true
+          },
+          "oldValues": {
+            "type": "string",
+            "description": "Valeurs avant modification (Format JSON). Null si création.",
+            "nullable": true
+          },
+          "newValues": {
+            "type": "string",
+            "description": "Valeurs après modification (Format JSON). Null si suppression.",
+            "nullable": true
+          },
+          "ipAddress": {
+            "type": "string",
+            "description": "Adresse IP de l'origine de la requête.",
+            "nullable": true
+          },
+          "userAgent": {
+            "type": "string",
+            "description": "Client/Navigateur utilisé pour la requête.",
+            "nullable": true
+          },
+          "requestId": {
+            "type": "string",
+            "description": "Identifiant de corrélation unique pour l'appel API.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "Représente un enregistrement d'audit standard SIRH pour toute mutation de données."
+      },
+      "CalculateRequest": {
+        "type": "object",
+        "properties": {
+          "periodId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "employees": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "nullable": true
+          },
+          "dryRun": {
+            "type": "boolean",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "ConfirmOvertimeRequest": {
+        "type": "object",
+        "properties": {
+          "cas": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "heuresConfirmees": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "commentaire": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "CreateAbsenceRequest": {
+        "type": "object",
+        "properties": {
+          "employeeId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "absenceType": {
+            "type": "string",
+            "nullable": true
+          },
+          "startDate": {
+            "type": "string",
+            "format": "date"
+          },
+          "endDate": {
+            "type": "string",
+            "format": "date"
+          },
+          "daysCount": {
+            "type": "number",
+            "format": "double"
+          },
+          "isPaid": {
+            "type": "boolean"
+          },
+          "motif": {
+            "type": "string",
+            "nullable": true
+          },
+          "pieceJointeId": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "CreateCasiLoanRequest": {
+        "type": "object",
+        "properties": {
+          "montantDevis": {
+            "type": "number",
+            "format": "double"
+          },
+          "date": {
+            "type": "string",
+            "format": "date"
+          }
+        },
+        "additionalProperties": false
+      },
+      "CreateCompanyProfileRequest": {
+        "type": "object",
+        "properties": {
+          "raisonSociale": {
+            "type": "string",
+            "nullable": true
+          },
+          "rccm": {
+            "type": "string",
+            "nullable": true
+          },
+          "nif": {
+            "type": "string",
+            "nullable": true
+          },
+          "siegeSocial": {
+            "type": "string",
+            "nullable": true
+          },
+          "secteurActivite": {
+            "type": "string",
+            "nullable": true
+          },
+          "representantLegal": {
+            "type": "string",
+            "nullable": true
+          },
+          "telephone": {
+            "type": "string",
+            "nullable": true
+          },
+          "email": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "CreateContributionRateRequest": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "nullable": true
+          },
+          "labelFr": {
+            "type": "string",
+            "nullable": true
+          },
+          "ratePct": {
+            "type": "number",
+            "format": "double"
+          },
+          "capAmount": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "party": {
+            "type": "string",
+            "nullable": true
+          },
+          "baseFormulaCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "effectiveFrom": {
+            "type": "string",
+            "format": "date"
+          },
+          "effectiveTo": {
+            "type": "string",
+            "format": "date",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "CreateGlAccountRequest": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "nullable": true
+          },
+          "labelFr": {
+            "type": "string",
+            "nullable": true
+          },
+          "type": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "CreateIrppBracketRequest": {
+        "type": "object",
+        "properties": {
+          "bracketIndex": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "minAmount": {
+            "type": "number",
+            "format": "double"
+          },
+          "maxAmount": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "ratePct": {
+            "type": "number",
+            "format": "double"
+          },
+          "minorant": {
+            "type": "number",
+            "format": "double"
+          },
+          "effectiveFrom": {
+            "type": "string",
+            "format": "date"
+          },
+          "effectiveTo": {
+            "type": "string",
+            "format": "date",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "CreateLeaveRequest": {
+        "type": "object",
+        "properties": {
+          "absenceType": {
+            "type": "string",
+            "nullable": true
+          },
+          "startDate": {
+            "type": "string",
+            "format": "date"
+          },
+          "endDate": {
+            "type": "string",
+            "format": "date"
+          },
+          "motif": {
+            "type": "string",
+            "nullable": true
+          },
+          "pieceJointeId": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "CreateOvertimeRequest": {
+        "type": "object",
+        "properties": {
+          "employeeId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "workDate": {
+            "type": "string",
+            "format": "date"
+          },
+          "rateCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "hours": {
+            "type": "number",
+            "format": "double"
+          },
+          "motif": {
+            "type": "string",
+            "nullable": true
+          },
+          "chefSecteurId": {
+            "type": "integer",
+            "format": "int64",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "CreatePaymentBatchRequest": {
+        "type": "object",
+        "properties": {
+          "periodId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "bankCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "fileFormat": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "CreatePayrollItemRequest": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "nullable": true
+          },
+          "labelFr": {
+            "type": "string",
+            "nullable": true
+          },
+          "labelEn": {
+            "type": "string",
+            "nullable": true
+          },
+          "classification": {
+            "type": "string",
+            "nullable": true
+          },
+          "template": {
+            "type": "string",
+            "nullable": true
+          },
+          "section": {
+            "type": "string",
+            "nullable": true
+          },
+          "displayOrder": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "printOnPayslip": {
+            "type": "boolean"
+          },
+          "formulaCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "legacyCodes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "CreateSalaryGridEntryRequest": {
+        "type": "object",
+        "properties": {
+          "cspCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "echelon": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "catConvId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "baseSalary": {
+            "type": "number",
+            "format": "double"
+          },
+          "effectiveFrom": {
+            "type": "string",
+            "format": "date"
+          },
+          "effectiveTo": {
+            "type": "string",
+            "format": "date",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "CreateUserRequest": {
+        "type": "object",
+        "properties": {
+          "matricule": {
+            "type": "string",
+            "nullable": true
+          },
+          "nom": {
+            "type": "string",
+            "nullable": true
+          },
+          "prenom": {
+            "type": "string",
+            "nullable": true
+          },
+          "dateNaissance": {
+            "type": "string",
+            "format": "date"
+          },
+          "lieuNaissance": {
+            "type": "string",
+            "nullable": true
+          },
+          "nationalite": {
+            "type": "string",
+            "nullable": true
+          },
+          "situationMatrimoniale": {
+            "type": "string",
+            "nullable": true
+          },
+          "email": {
+            "type": "string",
+            "nullable": true
+          },
+          "telephone": {
+            "type": "string",
+            "nullable": true
+          },
+          "adresse": {
+            "type": "string",
+            "nullable": true
+          },
+          "ville": {
+            "type": "string",
+            "nullable": true
+          },
+          "poste": {
+            "type": "string",
+            "nullable": true
+          },
+          "categorieId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "agenceId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "dateEmbauche": {
+            "type": "string",
+            "format": "date"
+          },
+          "typeContrat": {
+            "type": "string",
+            "nullable": true
+          },
+          "salaireBase": {
+            "type": "number",
+            "format": "double"
+          },
+          "numeroCNSS": {
+            "type": "string",
+            "nullable": true
+          },
+          "numeroCNAMGS": {
+            "type": "string",
+            "nullable": true
+          },
+          "modePaiement": {
+            "type": "string",
+            "nullable": true
+          },
+          "rib": {
+            "type": "string",
+            "nullable": true
+          },
+          "banque": {
+            "type": "string",
+            "nullable": true
+          },
+          "role": {
+            "type": "string",
+            "nullable": true
+          },
+          "tempPassword": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false,
+        "description": "Payload complet pour la création d'un utilisateur/employé (Structure 6 onglets)."
+      },
+      "CreateWorkHoursRequest": {
+        "type": "object",
+        "properties": {
+          "employeeId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "workDate": {
+            "type": "string",
+            "format": "date"
+          },
+          "hoursPlanned": {
+            "type": "number",
+            "format": "double"
+          },
+          "hoursWorked": {
+            "type": "number",
+            "format": "double"
+          }
+        },
+        "additionalProperties": false
+      },
+      "DebugLoginRequest": {
+        "type": "object",
+        "properties": {
+          "matricule": {
+            "type": "string",
+            "nullable": true
+          },
+          "role": {
+            "type": "string",
+            "nullable": true
+          },
+          "employeeId": {
+            "type": "integer",
+            "format": "int64",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "DecideCasiLoanRequest": {
+        "type": "object",
+        "properties": {
+          "decision": {
+            "type": "string",
+            "nullable": true
+          },
+          "motifRefus": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "DecideExcessRequest": {
+        "type": "object",
+        "properties": {
+          "decision": {
+            "type": "string",
+            "nullable": true
+          },
+          "commentaire": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "EmailTestRequest": {
+        "type": "object",
+        "properties": {
+          "to": {
+            "type": "string",
+            "nullable": true
+          },
+          "subject": {
+            "type": "string",
+            "nullable": true
+          },
+          "body": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "ForgotPasswordRequest": {
+        "type": "object",
+        "properties": {
+          "matricule": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "LoginRequest": {
+        "type": "object",
+        "properties": {
+          "matricule": {
+            "type": "string",
+            "nullable": true
+          },
+          "password": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "NotificationType": {
+        "enum": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "type": "integer",
+        "description": "Types de notifications supportés par le système.",
+        "format": "int32"
+      },
+      "PreviewRequest": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "nullable": true
+          },
+          "inputs": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "number",
+              "format": "double"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "ResetPasswordRequest": {
+        "type": "object",
+        "properties": {
+          "token": {
+            "type": "string",
+            "nullable": true
+          },
+          "newPassword": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "RhRejectRequest": {
+        "type": "object",
+        "properties": {
+          "motif": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "UpdateAbsenceRequest": {
+        "type": "object",
+        "properties": {
+          "absenceType": {
+            "type": "string",
+            "nullable": true
+          },
+          "startDate": {
+            "type": "string",
+            "format": "date"
+          },
+          "endDate": {
+            "type": "string",
+            "format": "date"
+          },
+          "daysCount": {
+            "type": "number",
+            "format": "double"
+          },
+          "isPaid": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "UpdateAssignmentRequest": {
+        "type": "object",
+        "properties": {
+          "workUnitId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "college": {
+            "type": "string",
+            "nullable": true
+          },
+          "catConvId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "echelon": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "baseSalary": {
+            "type": "number",
+            "format": "double"
+          },
+          "fteRatio": {
+            "type": "number",
+            "format": "double"
+          },
+          "effectiveFrom": {
+            "type": "string",
+            "format": "date"
+          }
+        },
+        "additionalProperties": false
+      },
+      "UpdateCompanyProfileRequest": {
+        "type": "object",
+        "properties": {
+          "raisonSociale": {
+            "type": "string",
+            "nullable": true
+          },
+          "rccm": {
+            "type": "string",
+            "nullable": true
+          },
+          "nif": {
+            "type": "string",
+            "nullable": true
+          },
+          "siegeSocial": {
+            "type": "string",
+            "nullable": true
+          },
+          "secteurActivite": {
+            "type": "string",
+            "nullable": true
+          },
+          "representantLegal": {
+            "type": "string",
+            "nullable": true
+          },
+          "telephone": {
+            "type": "string",
+            "nullable": true
+          },
+          "email": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "UpdateContributionRateRequest": {
+        "type": "object",
+        "properties": {
+          "labelFr": {
+            "type": "string",
+            "nullable": true
+          },
+          "ratePct": {
+            "type": "number",
+            "format": "double"
+          },
+          "capAmount": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "baseFormulaCode": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "UpdateGlAccountRequest": {
+        "type": "object",
+        "properties": {
+          "labelFr": {
+            "type": "string",
+            "nullable": true
+          },
+          "type": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "UpdateIrppBracketRequest": {
+        "type": "object",
+        "properties": {
+          "minAmount": {
+            "type": "number",
+            "format": "double"
+          },
+          "maxAmount": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "ratePct": {
+            "type": "number",
+            "format": "double"
+          },
+          "minorant": {
+            "type": "number",
+            "format": "double"
+          }
+        },
+        "additionalProperties": false
+      },
+      "UpdatePayrollItemRequest": {
+        "type": "object",
+        "properties": {
+          "labelFr": {
+            "type": "string",
+            "nullable": true
+          },
+          "labelEn": {
+            "type": "string",
+            "nullable": true
+          },
+          "classification": {
+            "type": "string",
+            "nullable": true
+          },
+          "template": {
+            "type": "string",
+            "nullable": true
+          },
+          "section": {
+            "type": "string",
+            "nullable": true
+          },
+          "displayOrder": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "printOnPayslip": {
+            "type": "boolean"
+          },
+          "formulaCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "legacyCodes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "UpdateProfileRequest": {
+        "type": "object",
+        "properties": {
+          "telephone": {
+            "type": "string",
+            "nullable": true
+          },
+          "adresse": {
+            "type": "string",
+            "nullable": true
+          },
+          "ville": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "UpdateSalaryGridEntryRequest": {
+        "type": "object",
+        "properties": {
+          "baseSalary": {
+            "type": "number",
+            "format": "double"
+          }
+        },
+        "additionalProperties": false
+      },
+      "ValidateLeaveRequest": {
+        "type": "object",
+        "properties": {
+          "decision": {
+            "type": "string",
+            "nullable": true
+          },
+          "motifRejet": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "securitySchemes": {
+      "bearer": {
+        "type": "http",
+        "description": "Entrez votre token JWT. Format : Bearer {token}",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    }
+  },
+  "security": [
+    {
+      "bearer": [ ]
+    }
+  ],
+  "tags": [
+    {
+      "name": "Admin SIRH | Configuration Entreprise",
+      "description": "Gestion du profil et des informations légales de la SEEG."
+    },
+    {
+      "name": "Admin SIRH | Documents de Référence",
+      "description": "Gestion de la veille légale et des notes de service."
+    },
+    {
+      "name": "Admin SIRH | Gestion des Employés",
+      "description": "Fiche agent, création d'employés (6 onglets), affectations et carrière."
+    },
+    {
+      "name": "Admin SIRH | Grille Salariale",
+      "description": "Gestion des salaires de base et indemnités conventionnelles par catégorie."
+    },
+    {
+      "name": "Admin SIRH | Paramètres Légaux",
+      "description": "Cotisations sociales, barème IRPP et grilles salariales."
+    },
+    {
+      "name": "Admin SIRH | Rubriques de Paie",
+      "description": "Configuration du dictionnaire des rubriques et éléments de paie."
+    },
+    {
+      "name": "Admin SIRH | Référentiels",
+      "description": "Unités de travail, agences, catégories conventionnelles et jours fériés."
+    },
+    {
+      "name": "Admin SIRH | Supervision RH",
+      "description": "Validation des heures supplémentaires (RIA) et des congés (AE)."
+    },
+    {
+      "name": "Admin SIRH | Tableaux de Bord",
+      "description": "KPIs, alertes administratives et monitoring global."
+    },
+    {
+      "name": "Audit Logs",
+      "description": "Historique complet de toutes les actions (traçabilité totale)."
+    },
+    {
+      "name": "Authentification",
+      "description": "Connexion, déconnexion et gestion des jetons d'accès (JWT)."
+    },
+    {
+      "name": "Chef de Secteur | Déclarations de Temps",
+      "description": "Saisie des heures supplémentaires pour les équipes du secteur."
+    },
+    {
+      "name": "DFC | Comptabilité & Virements",
+      "description": "Génération des fichiers de virement (SINGA), écritures comptables et plan comptable."
+    },
+    {
+      "name": "DFC | Prêts CASI",
+      "description": "Instruction et décision sur les demandes de prêts de la caisse sociale."
+    },
+    {
+      "name": "DSI | Intégration de Fichiers",
+      "description": "Passerelle technique pour les fichiers externes (SINGA, Assurances)."
+    },
+    {
+      "name": "Debug"
+    },
+    {
+      "name": "Gestionnaire Paie | Editions & Etats",
+      "description": "Bulletins de paie, documents archivés, fichiers de virement et comptabilité."
+    },
+    {
+      "name": "Gestionnaire Paie | Préparation & Calcul",
+      "description": "Lancement des calculs, gestion des périodes et saisies de temps/absences."
+    },
+    {
+      "name": "Notifications",
+      "description": "Gestion des alertes et communications (Système + Email)."
+    },
+    {
+      "name": "Portail Agent | Mes Bulletins",
+      "description": "Accès à l'historique et téléchargement des bulletins PDF."
+    },
+    {
+      "name": "Portail Agent | Mes Congés",
+      "description": "Soumission de demandes et suivi des soldes de congés."
+    },
+    {
+      "name": "Portail Agent | Mes Heures Supp",
+      "description": "Consultation et confirmation des heures déclarées."
+    },
+    {
+      "name": "Portail Agent | Mon Dossier",
+      "description": "Consultation de la fiche signalétique et profil personnel."
+    },
+    {
+      "name": "Système",
+      "description": "Maintenance, santé et diagnostic de l'infrastructure API."
+    }
+  ]
+}

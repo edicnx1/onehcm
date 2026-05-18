@@ -1,0 +1,28 @@
+#!/bin/sh
+. "$(dirname "$0")/_/husky.sh"
+
+BRANCH=$(git rev-parse --abbrev-ref HEAD)
+
+VALID_PATTERN="^(feature|fix|hotfix)/frontend-[a-z][a-z0-9-]+$|^(develop|staging|main)$"
+
+if ! echo "$BRANCH" | grep -qE "$VALID_PATTERN"; then
+  echo ""
+  echo "╔══════════════════════════════════════════════════════════════╗"
+  echo "║           ✘  PUSH REFUSÉ — NOM DE BRANCHE INVALIDE          ║"
+  echo "╚══════════════════════════════════════════════════════════════╝"
+  echo ""
+  echo "  Branche actuelle : $BRANCH"
+  echo ""
+  echo "  Le nom de la branche ne respecte pas la convention frontend."
+  echo ""
+  echo "  Formats acceptés :"
+  echo "    feature/frontend-<nom>   ex: feature/frontend-auth"
+  echo "    fix/frontend-<nom>       ex: fix/frontend-calcul-paie"
+  echo "    hotfix/frontend-<nom>    ex: hotfix/frontend-login-crash"
+  echo "    develop  |  staging  |  main"
+  echo ""
+  echo "  Renommez votre branche avec :"
+  echo "    git branch -m $BRANCH feature/frontend-<nouveau-nom>"
+  echo ""
+  exit 1
+fi

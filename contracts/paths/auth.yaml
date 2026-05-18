@@ -1,0 +1,39 @@
+auth_token:
+  post:
+    tags: [auth]
+    summary: Exchange an IdP authorization code for a SEEG API token
+    security: []
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [grant_type]
+            properties:
+              grant_type:
+                type: string
+                enum: [authorization_code, refresh_token]
+              code:           { type: string, description: "required for authorization_code" }
+              redirect_uri:   { type: string, format: uri }
+              refresh_token:  { type: string, description: "required for refresh_token" }
+    responses:
+      '200':
+        description: OK
+        content:
+          application/json:
+            schema: { $ref: '../openapi.yaml#/components/schemas/TokenResponse' }
+      '400': { $ref: '../openapi.yaml#/components/responses/BadRequest' }
+      '401': { $ref: '../openapi.yaml#/components/responses/Unauthorized' }
+
+me:
+  get:
+    tags: [auth]
+    summary: Profile of the authenticated user
+    responses:
+      '200':
+        description: OK
+        content:
+          application/json:
+            schema: { $ref: '../openapi.yaml#/components/schemas/Me' }
+      '401': { $ref: '../openapi.yaml#/components/responses/Unauthorized' }

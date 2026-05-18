@@ -1,0 +1,103 @@
+
+version: '3.8'
+
+services:
+  frontend:
+    image: ${CONTAINER_REGISTRY}/employee-management-frontend:${TAG:-latest}
+    build:
+      context: ..
+      dockerfile: Dockerfile
+      args:
+        - NODE_ENV=production
+        - NEXT_PUBLIC_API_URL=${NEXT_PUBLIC_API_URL}
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - NEXT_PUBLIC_API_URL=${NEXT_PUBLIC_API_URL}
+      - DATABASE1_HOST=${DATABASE1_HOST}
+      - DATABASE1_PORT=${DATABASE1_PORT}
+      - DATABASE1_NAME=${DATABASE1_NAME}
+      - DATABASE1_USER=${DATABASE1_USER}
+      - DATABASE1_PASSWORD=${DATABASE1_PASSWORD}
+      - DATABASE2_HOST=${DATABASE2_HOST}
+      - DATABASE2_PORT=${DATABASE2_PORT}
+      - DATABASE2_NAME=${DATABASE2_NAME}
+      - DATABASE2_USER=${DATABASE2_USER}
+      - DATABASE2_PASSWORD=${DATABASE2_PASSWORD}
+      - USE_MOCK_DATA=${USE_MOCK_DATA:-false}
+      - AZURE_CLIENT_ID=${AZURE_CLIENT_ID}
+      - AZURE_TENANT_ID=${AZURE_TENANT_ID}
+      - AZURE_CLIENT_SECRET=${AZURE_CLIENT_SECRET}
+      - AZURE_REDIRECT_URI=${AZURE_REDIRECT_URI}
+    restart: always
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:3000"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    networks:
+      - app-network
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  # Uncomment if running databases in production (not recommended)
+  # db1:
+  #   image: postgres:15-alpine
+  #   environment:
+  #     - POSTGRES_DB=${DATABASE1_NAME}
+  #     - POSTGRES_USER=${DATABASE1_USER}
+  #     - POSTGRES_PASSWORD=${DATABASE1_PASSWORD}
+  #   volumes:
+  #     - db1-data:/var/lib/postgresql/data
+  #   networks:
+  #     - app-network
+  #   restart: always
+  #   healthcheck:
+  #     test: ["CMD-SHELL", "pg_isready -U ${DATABASE1_USER}"]
+  #     interval: 30s
+  #     timeout: 10s
+  #     retries: 5
+
+  # db2:
+  #   image: mysql:8
+  #   environment:
+  #     - MYSQL_DATABASE=${DATABASE2_NAME}
+  #     - MYSQL_USER=${DATABASE2_USER}
+  #     - MYSQL_PASSWORD=${DATABASE2_PASSWORD}
+  #     - MYSQL_ROOT_PASSWORD=${DATABASE2_ROOT_PASSWORD}
+  #   volumes:
+  #     - db2-data:/var/lib/mysql
+  #   networks:
+  #     - app-network
+  #   restart: always
+  #   healthcheck:
+  #     test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+  #     interval: 30s
+  #     timeout: 10s
+  #     retries: 5
+
+  nginx:
+    image: nginx:alpine
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ../nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ../nginx/ssl:/etc/nginx/ssl:ro
+    depends_on:
+      - frontend
+    networks:
+      - app-network
+    restart: always
+
+# volumes:
+#   db1-data:
+#   db2-data:
+
+networks:
+  app-network:
+    driver: bridge

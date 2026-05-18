@@ -1,0 +1,21 @@
+# Fichier de Propriété - CNXOne Paie
+# Ce fichier définit la propriété des fichiers pour éviter les conflits IA
+
+# Développeur 1 (dev1)
+src/domains/dch/*
+src/domains/paie/*
+src/domains/shared/*
+
+# Développeur 2 (dev2)
+src/domains/employee/*
+src/design-system/*
+
+# Développeur 3 (dev3)
+src/app/*
+src/components/*
+
+# Partagé (tous les développeurs peuvent modifier)
+src/lib/*
+src/constants/*
+src/config/*
+src/styles/*

@@ -1,0 +1,5 @@
+{
+  "colors": "./colors.json",
+  "typography": "./typography.json",
+  "spacing": "./spacing.json"
+}

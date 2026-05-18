@@ -1,0 +1,63 @@
+periods:
+  get:
+    tags: [periods]
+    summary: List pay periods
+    parameters:
+      - { in: query, name: status, schema: { type: string, enum: [open, calculating, calculated, closed, reopened] } }
+      - { in: query, name: year,   schema: { type: integer } }
+    responses:
+      '200':
+        description: OK
+        content:
+          application/json:
+            schema:
+              type: array
+              items: { $ref: '../openapi.yaml#/components/schemas/Period' }
+
+period_payslips:
+  get:
+    tags: [payslips]
+    summary: List all payslips of a period
+    parameters:
+      - { in: query, name: q,        schema: { type: string } }
+      - { in: query, name: direction,schema: { type: string } }
+      - { in: query, name: page,     schema: { type: integer, default: 1 } }
+      - { in: query, name: page_size,schema: { type: integer, default: 100, maximum: 500 } }
+    responses:
+      '200':
+        description: OK
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '../openapi.yaml#/components/schemas/PageMeta'
+                - type: object
+                  properties:
+                    items:
+                      type: array
+                      items: { $ref: '../openapi.yaml#/components/schemas/PayslipSummary' }
+
+documents_search:
+  get:
+    tags: [search, documents]
+    summary: Full-text search across rendered payslip PDFs
+    parameters:
+      - { in: query, name: q,           required: true, schema: { type: string }, description: "tsquery-style or plain text (French)" }
+      - { in: query, name: employee_id, schema: { type: integer, format: int64 } }
+      - { in: query, name: period_id,   schema: { type: integer, format: int64 } }
+      - { in: query, name: kind,        schema: { type: string, enum: [payslip, reissue, draft, attestation, other] } }
+      - { in: query, name: page,        schema: { type: integer, default: 1 } }
+      - { in: query, name: page_size,   schema: { type: integer, default: 25, maximum: 100 } }
+    responses:
+      '200':
+        description: OK
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '../openapi.yaml#/components/schemas/PageMeta'
+                - type: object
+                  properties:
+                    items:
+                      type: array
+                      items: { $ref: '../openapi.yaml#/components/schemas/DocumentHit' }

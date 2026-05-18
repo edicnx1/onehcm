@@ -1,0 +1,11 @@
+bin/
+obj/
+*.user
+.vs/
+appsettings.*.local.json
+
+# Local-dev seed (regenerate from seed.sql.gz when you need it)
+db/seed.sql
+db/*.tmp
+jwt-private.pem
+jwt-public.pem

@@ -1,0 +1,28 @@
+# SEEG seed dump manifest (generated 2026-05-04)
+employees: 99 (refs=[8141, 5745, 5633, 5843, 5849, 5625])
+cutoff:    pay_date >= 2024-06-25
+
+core.organization                        1 rows
+core.currency                            3 rows
+core.legal_entity                        1 rows
+core.csp                                 8 rows
+core.collective_agreement_category          21 rows
+core.tax_irpp_bracket                   19 rows
+core.contribution_rate                   7 rows
+core.salary_grid                         0 rows
+core.job                                19 rows
+core.work_unit                        1038 rows
+core.exchange_rate                       0 rows
+pay.period                             294 rows
+pay.rubrique                           310 rows
+rules.formula                            0 rows
+hr.person                               99 rows
+hr.employee                             99 rows
+hr.bank_account                          0 rows
+hr.assignment                           99 rows
+pay.payslip                           2182 rows
+pay.payslip_line                    234679 rows
+
+file sizes:
+  seed.sql        17,077,590 bytes
+  seed.sql.gz      2,322,799 bytes
